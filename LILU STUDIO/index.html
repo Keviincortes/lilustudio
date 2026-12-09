@@ -1,0 +1,4998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lilu Studio | Videos y fotos que venden tu mercancía</title>
+  <meta name="description" content="Estudio de contenido en Colombia. Vamos hasta tu bodega o local, grabamos videos virales, fotografiamos tus productos y creamos bots de ventas 24/7 para que vendas más por mayor y por detal.">
+  <meta name="theme-color" content="#080A14">
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Lilu Studio | Videos y fotos que venden tu mercancía">
+  <meta property="og:description" content="Vamos a tu bodega o local, grabamos tus videos, fotografiamos tus productos y los editamos en nuestro estudio para que vendas por mayor y por detal.">
+  <meta property="og:image" content="assets/img/tecnologia-despues.webp">
+
+  <!-- Favicon (se actualiza automáticamente si existe assets/img/favicon.png) -->
+  <link id="site-favicon" rel="icon" type="image/webp" href="assets/img/lilu-studio-logo.webp">
+
+  <!-- Google Fonts: Fredoka (600, 700) y Nunito (500, 700, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Inicialización temprana para evitar parpadeo en pantalla de entrada -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js-ready');
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('lilu_splash_seen') === '1'; } catch (e) {}
+      if (reduced || seen) root.classList.add('no-splash');
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y BASE (MOBILE-FIRST 390px -> 768px -> 1440px)
+       ========================================================================== */
+    :root {
+      --bg: #080A14;
+      --bg-elevated: #0E1224;
+      --surface: rgba(255, 255, 255, 0.068);
+      --surface-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-soft: rgba(255, 255, 255, 0.09);
+
+      --turq: #2EE6D6;
+      --violet: #8B5CF6;
+      --magenta: #FF5C93;
+      --gold: #FFC857;
+      --wa: #25D366;
+      --text: #FFFFFF;
+      --muted: #B7BCD3;
+
+      --radius-card: 28px;
+      --radius-lg: 32px;
+      --radius-pill: 9999px;
+
+      --font-display: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --container-max: 1240px;
+      --header-h: 64px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      background-color: var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px; /* Espacio para la acción fija inferior */
+    }
+
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--turq);
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      color: var(--text);
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    .section {
+      position: relative;
+      z-index: 5;
+      padding: 64px 0;
+      scroll-margin-top: calc(var(--header-h) + 18px);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(46, 230, 214, 0.1);
+      border: 1px solid rgba(46, 230, 214, 0.25);
+      color: var(--turq);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 8.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.04;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      margin: 0 auto;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .text-grad {
+      background: linear-gradient(125deg, var(--turq) 0%, #9673FF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .text-gold {
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       2. VIDRIO, BOTONES Y UTILIDADES PREMIUM
+       ========================================================================== */
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 20px 48px rgba(4, 6, 16, 0.55);
+    }
+
+    .btn-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.1;
+      text-align: center;
+      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+      overflow: hidden;
+      isolation: isolate;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--turq) 0%, #26D0CE 52%, #7C6DF8 100%);
+      color: #061018;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 30px rgba(46, 230, 214, 0.34);
+    }
+
+    .btn-primary:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 16px 38px rgba(46, 230, 214, 0.48);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #2EE875 0%, var(--wa) 60%, #17B353 100%);
+      color: #031A0C;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 12px 30px rgba(37, 211, 102, 0.34);
+    }
+
+    .btn-wa:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 16px 40px rgba(37, 211, 102, 0.5);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(46, 230, 214, 0.45);
+    }
+
+    /* Destello periódico de luz que cruza los botones principales */
+    .btn-sheen::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto -40% -60%;
+      width: 48%;
+      background: linear-gradient(105deg, transparent 10%, rgba(255, 255, 255, 0.52) 50%, transparent 90%);
+      transform: skewX(-22deg) translateX(-160%);
+      animation: btnSheen 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnSheen {
+      0%, 72% { transform: skewX(-22deg) translateX(-160%); }
+      88%, 100% { transform: skewX(-22deg) translateX(460%); }
+    }
+
+    /* Recuadro elegante si falta un archivo */
+    .missing-asset-box {
+      width: 100%;
+      height: 100%;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at top, rgba(46, 230, 214, 0.14), transparent 60%),
+        rgba(14, 18, 36, 0.9);
+      border: 1.5px dashed rgba(46, 230, 214, 0.4);
+      color: var(--muted);
+    }
+
+    .missing-asset-box svg {
+      width: 34px;
+      height: 34px;
+      color: var(--turq);
+      opacity: 0.9;
+    }
+
+    .missing-asset-box strong {
+      font-family: var(--font-display);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .missing-asset-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--turq);
+      background: rgba(46, 230, 214, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      word-break: break-all;
+    }
+
+    /* ==========================================================================
+       3. FONDO GLOBAL VIVO, PROGRESO, CURSOR Y ENTRADA
+       ========================================================================== */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(139, 92, 246, 0.18), transparent 55%),
+        var(--bg);
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      will-change: transform;
+      opacity: 0.42;
+      mix-blend-mode: screen;
+    }
+
+    .blob-turq {
+      width: 68vw;
+      height: 68vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -12%;
+      left: -18%;
+      background: radial-gradient(circle, rgba(46, 230, 214, 0.55) 0%, transparent 72%);
+      animation: driftA 24s ease-in-out infinite alternate;
+    }
+
+    .blob-violet {
+      width: 74vw;
+      height: 74vw;
+      max-width: 680px;
+      max-height: 680px;
+      bottom: -14%;
+      right: -20%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.58) 0%, transparent 72%);
+      animation: driftB 29s ease-in-out infinite alternate;
+    }
+
+    /* En celular solo 2 manchas; la tercera aparece en tablet/PC */
+    .blob-magenta {
+      display: none;
+      width: 44vw;
+      height: 44vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: 38%;
+      left: 34%;
+      background: radial-gradient(circle, rgba(255, 92, 147, 0.36) 0%, transparent 72%);
+      animation: driftC 34s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(14vw, 10vh, 0) scale(1.12); }
+      100% { transform: translate3d(5vw, 22vh, 0) scale(0.96); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-15vw, -12vh, 0) scale(1.1); }
+      100% { transform: translate3d(-6vw, -22vh, 0) scale(0.95); }
+    }
+
+    @keyframes driftC {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); }
+      50% { transform: translate3d(-12vw, 10vh, 0) scale(1.12); }
+      100% { transform: translate3d(12vw, -10vh, 0) scale(1); }
+    }
+
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.048;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      z-index: 95;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--turq) 0%, var(--violet) 65%, var(--magenta) 100%);
+      box-shadow: 0 0 14px rgba(46, 230, 214, 0.7);
+      pointer-events: none;
+    }
+
+    #cursor-glow {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      margin: -220px 0 0 -220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46, 230, 214, 0.13) 0%, rgba(139, 92, 246, 0.08) 40%, transparent 72%);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #cursor-glow { display: block; }
+    }
+
+    /* Pantalla de entrada (máximo 1 segundo) */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(46, 230, 214, 0.14), var(--bg) 65%);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      pointer-events: none;
+    }
+
+    .no-splash #splash-screen,
+    #splash-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-pulse {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: splashPop 0.65s var(--ease-out-expo) both;
+    }
+
+    .splash-pulse::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46, 230, 214, 0.42), rgba(139, 92, 246, 0.25) 55%, transparent 74%);
+      filter: blur(26px);
+      animation: splashGlow 0.9s ease-out both;
+    }
+
+    .splash-logo {
+      position: relative;
+      height: 92px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 28px rgba(255, 200, 87, 0.35));
+    }
+
+    .splash-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 36px;
+      color: var(--text);
+    }
+
+    @keyframes splashPop {
+      from { opacity: 0; transform: scale(0.86); filter: blur(10px); }
+      to { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+
+    @keyframes splashGlow {
+      0% { transform: scale(0.6); opacity: 0; }
+      50% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    /* Animaciones de aparición por IntersectionObserver */
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      filter: blur(5px);
+      transition:
+        opacity 0.56s var(--ease-out-expo),
+        transform 0.56s var(--ease-out-expo),
+        filter 0.56s var(--ease-out-expo);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .js-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0);
+    }
+
+    /* ==========================================================================
+       4. ENCABEZADO Y MENÚ MÓVIL
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      background: rgba(8, 10, 20, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(8, 10, 20, 0.86);
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(255, 200, 87, 0.25));
+    }
+
+    .brand-fallback-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .header-brand-title {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(16px, 2vw, 24px);
+      letter-spacing: .065em;
+      text-transform: uppercase;
+      background: linear-gradient(115deg, #fff0b8 0%, #ffd86b 28%, #b87814 55%, #ffe99b 78%, #cb8d20 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(255, 200, 87, .24));
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav a {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--muted);
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-cta {
+      min-height: 40px;
+      padding: 0 15px;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1439px) { .desktop-nav { display: none !important; } }
+    @media (min-width: 1440px) {
+      .desktop-nav { position: absolute; right: 170px; top: 50%; transform: translateY(-50%); gap: 0; }
+      .desktop-nav a { padding-inline: 8px; font-size: 13px; }
+    }
+
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    .menu-toggle span {
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Panel móvil a pantalla completa */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px 34px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(46, 230, 214, 0.2), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.24), transparent 55%),
+        rgba(8, 10, 20, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity 0.36s var(--ease-out-expo), transform 0.36s var(--ease-out-expo), visibility 0.36s ease;
+    }
+
+    #mobile-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-close {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .mobile-menu-links a {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 8px 0;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.4s ease, transform 0.4s var(--ease-out-expo), color 0.25s ease;
+    }
+
+    #mobile-menu.is-open .mobile-menu-links a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    #mobile-menu.is-open .mobile-menu-links a:nth-child(1) { transition-delay: 60ms; }
+    #mobile-menu.is-open .mobile-menu-links a:nth-child(2) { transition-delay: 110ms; }
+    #mobile-menu.is-open .mobile-menu-links a:nth-child(3) { transition-delay: 160ms; }
+    #mobile-menu.is-open .mobile-menu-links a:nth-child(4) { transition-delay: 210ms; }
+    #mobile-menu.is-open .mobile-menu-links a:nth-child(5) { transition-delay: 260ms; }
+
+    .mobile-menu-links a:hover {
+      color: var(--turq);
+    }
+
+    /* ==========================================================================
+       5. HERO / BANNER ANIMADO (100svh MOBILE-FIRST)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      z-index: 5;
+      min-height: 100svh;
+      padding-top: calc(var(--header-h) + 10px);
+      padding-bottom: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero-video-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .hero-video-bg-wrap.is-ready {
+      opacity: 0.42;
+      mix-blend-mode: screen;
+    }
+
+    .hero-video-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .hero-copy {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 11.2vw, 2.75rem); /* 44px en 390px */
+      font-weight: 700;
+      line-height: 1.01;
+      letter-spacing: -0.03em;
+      max-width: 14.5ch;
+      text-shadow: 0 12px 35px rgba(4, 6, 16, 0.65);
+    }
+
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      filter: blur(8px);
+      animation: heroWordIn 0.65s var(--ease-out-expo) forwards;
+      animation-delay: calc(var(--wi, 0) * 65ms + 120ms);
+    }
+
+    .no-splash .hero-word {
+      animation-delay: calc(var(--wi, 0) * 55ms);
+    }
+
+    @keyframes heroWordIn {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+      }
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.42;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .hero-actions .btn-pill {
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 13.5px;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 11px;
+      font-weight: 700;
+      color: #DCE0F2;
+      white-space: nowrap;
+    }
+
+    .hero-badge svg {
+      width: 13px;
+      height: 13px;
+      color: var(--turq);
+      flex-shrink: 0;
+    }
+
+    /* Abanico visual principal con 3 tarjetas reales + barrido automático */
+    .hero-visual-stage {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: clamp(158px, 21svh, 210px);
+      margin: 2px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .hero-fan-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+
+    .hero-card {
+      position: absolute;
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(3, 5, 16, 0.68);
+      will-change: transform;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      overflow: hidden;
+      background: #0D1224;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-card-left {
+      width: 56%;
+      left: 0;
+      z-index: 1;
+      transform: translate3d(-4%, 8px, -40px) rotate(-8deg);
+      animation: floatLeft 6.5s ease-in-out infinite;
+    }
+
+    .hero-card-right {
+      width: 56%;
+      right: 0;
+      z-index: 1;
+      transform: translate3d(4%, 8px, -40px) rotate(8deg);
+      animation: floatRight 7.2s ease-in-out infinite;
+    }
+
+    .hero-card-center {
+      width: 74%;
+      z-index: 3;
+      border-color: rgba(46, 230, 214, 0.45);
+      box-shadow:
+        0 24px 60px rgba(4, 6, 18, 0.78),
+        0 0 36px rgba(46, 230, 214, 0.22);
+      animation: floatCenter 5.8s ease-in-out infinite;
+    }
+
+    @keyframes floatLeft {
+      0%, 100% { transform: translate3d(-4%, 8px, -40px) rotate(-8deg); }
+      50% { transform: translate3d(-4%, -2px, -40px) rotate(-6.5deg); }
+    }
+
+    @keyframes floatRight {
+      0%, 100% { transform: translate3d(4%, 8px, -40px) rotate(8deg); }
+      50% { transform: translate3d(4%, -3px, -40px) rotate(6.5deg); }
+    }
+
+    @keyframes floatCenter {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
+    }
+
+    /* Barrido automático Antes / Después en tarjeta central del Hero */
+    .hero-sweep-before {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      animation: heroClipSweep 5.6s ease-in-out infinite;
+      will-change: clip-path;
+    }
+
+    .hero-sweep-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      z-index: 4;
+      background: linear-gradient(180deg, var(--turq), #FFFFFF, var(--violet));
+      box-shadow: 0 0 18px 3px rgba(46, 230, 214, 0.85);
+      animation: heroLineSweep 5.6s ease-in-out infinite;
+      will-change: left, opacity;
+    }
+
+    @keyframes heroClipSweep {
+      0%, 12% { clip-path: inset(0 0% 0 0); }
+      45%, 65% { clip-path: inset(0 100% 0 0); }
+      92%, 100% { clip-path: inset(0 0% 0 0); }
+    }
+
+    @keyframes heroLineSweep {
+      0%, 12% { left: 100%; opacity: 0.4; }
+      45%, 65% { left: 0%; opacity: 1; }
+      92%, 100% { left: 100%; opacity: 0.4; }
+    }
+
+    .hero-sweep-tag {
+      position: absolute;
+      top: 8px;
+      z-index: 5;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .tag-antes {
+      left: 8px;
+      background: rgba(8, 10, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--text);
+      animation: tagAntesFade 5.6s ease-in-out infinite;
+    }
+
+    .tag-despues {
+      right: 8px;
+      background: rgba(46, 230, 214, 0.92);
+      color: #061018;
+      box-shadow: 0 4px 14px rgba(46, 230, 214, 0.45);
+      animation: tagDespuesFade 5.6s ease-in-out infinite;
+    }
+
+    @keyframes tagAntesFade {
+      0%, 28% { opacity: 1; transform: scale(1); }
+      45%, 68% { opacity: 0.35; transform: scale(0.94); }
+      88%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes tagDespuesFade {
+      0%, 22% { opacity: 0.4; transform: scale(0.94); }
+      45%, 72% { opacity: 1; transform: scale(1.04); }
+      90%, 100% { opacity: 0.4; transform: scale(0.94); }
+    }
+
+    /* Mini tarjetas flotantes alrededor */
+    .hero-chip {
+      position: absolute;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(13, 17, 34, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 26px rgba(3, 5, 15, 0.55);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--turq);
+      box-shadow: 0 0 10px var(--turq);
+    }
+
+    .chip-1 {
+      top: 4px;
+      left: 4px;
+      animation: chipFloatA 4.6s ease-in-out infinite;
+    }
+
+    .chip-2 {
+      bottom: 6px;
+      left: 6px;
+      animation: chipFloatB 5.4s ease-in-out infinite;
+    }
+
+    .chip-3 {
+      top: 6px;
+      right: 4px;
+      border-color: rgba(255, 200, 87, 0.35);
+      animation: chipFloatB 4.9s ease-in-out infinite;
+    }
+
+    .chip-4 {
+      display: none;
+      bottom: 12px;
+      right: 12px;
+      animation: chipFloatA 5.8s ease-in-out infinite;
+    }
+
+    @keyframes chipFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    @keyframes chipFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 6px, 0); }
+    }
+
+    .scroll-cue {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 4px auto 0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(183, 188, 211, 0.72);
+    }
+
+    .scroll-cue svg {
+      width: 18px;
+      height: 18px;
+      color: var(--turq);
+      animation: bounceCue 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ==========================================================================
+       6. MARCAS Y CINTAS DE TEXTO EN MOVIMIENTO
+       ========================================================================== */
+    .marquee-band {
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .marquee-band-dual {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      will-change: transform;
+      animation: marqueeLeft 28s linear infinite;
+    }
+
+    .marquee-track-reverse {
+      animation: marqueeRight 32s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 3.8vw, 1.85rem);
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      color: var(--turq);
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Sección Marcas */
+    .brands-section {
+      padding: 52px 0;
+    }
+
+    .brands-marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      margin: 26px 0 28px;
+      padding: 12px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .brands-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marqueeLeft 26s linear infinite;
+    }
+
+    .brands-marquee-wrap:hover .brands-track {
+      animation-play-state: paused;
+    }
+
+    .brand-pill {
+      position: relative;
+      min-width: 164px;
+      height: 76px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    .brand-pill::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(46, 230, 214, 0.45), rgba(139, 92, 246, 0.45), rgba(255, 92, 147, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.45;
+      filter: blur(0.4px);
+      pointer-events: none;
+    }
+
+    .brand-pill:hover {
+      transform: translateY(-3px);
+    }
+
+    .brand-pill-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-pill img {
+      max-height: 40px;
+      max-width: 130px;
+      object-fit: contain;
+    }
+
+    .brands-plus-card {
+      position: relative;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .brands-plus-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(46, 230, 214, 0.16), rgba(139, 92, 246, 0.16));
+      filter: blur(22px);
+      z-index: -1;
+    }
+
+    .brands-plus-num {
+      font-size: 38px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       7. ANTES Y DESPUÉS + GALERÍA OPCIONAL CON LIGHTBOX
+       ========================================================================== */
+    .pill-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 6px;
+      margin: 0 auto 24px;
+      max-width: max-content;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .pill-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-tab {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--muted);
+      transition: all 0.28s var(--ease-out-expo);
+      white-space: nowrap;
+    }
+
+    .pill-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--turq), #6C7BFF);
+      color: #061018;
+      box-shadow: 0 8px 22px rgba(46, 230, 214, 0.3);
+    }
+
+    .ba-shell {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: var(--radius-lg);
+    }
+
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2752 / 1536;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0D1224;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .ba-stage.is-switching {
+      opacity: 0.45;
+      transform: scale(0.992);
+    }
+
+    .ba-stage {
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ba-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .ba-layer-before {
+      z-index: 2;
+      clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 14px;
+      z-index: 4;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .ba-label-before {
+      left: 14px;
+      background: rgba(8, 10, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
+    }
+
+    .ba-label-after {
+      right: 14px;
+      background: rgba(46, 230, 214, 0.92);
+      color: #061018;
+      box-shadow: 0 6px 18px rgba(46, 230, 214, 0.4);
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos, 50%);
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--turq), #FFFFFF, var(--violet));
+      box-shadow: 0 0 18px rgba(46, 230, 214, 0.85);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--turq), #FFFFFF);
+      color: #061018;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(4, 6, 16, 0.65), 0 0 20px rgba(46, 230, 214, 0.65);
+      border: 3px solid rgba(8, 10, 20, 0.75);
+    }
+
+    .ba-handle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      z-index: 6;
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+
+    /* Galería opcional (solo visible si existen galeria-01..12.jpg) */
+    .optional-gallery-wrap {
+      margin-top: 34px;
+      display: none;
+    }
+
+    .optional-gallery-wrap.has-items {
+      display: block;
+    }
+
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Lightbox modal */
+    #gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 7, 15, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #gallery-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Carrusel principal con fundido y controles táctiles */
+    .hero-section { min-height: 0; padding: 16px 0 36px; }
+    .hero-video-bg-wrap { display: none; }
+    .hero-grid { display: block; max-width: 1440px; }
+    .hero-copy { display: none; }
+    .hero-visual-stage { position: relative; width: 100%; height: auto; aspect-ratio: 2.333 / 1; min-height: 0; margin: 0 auto; overflow: hidden; border-radius: 24px; }
+    .hero-fan-track { position: absolute; inset: 0; display: block; }
+    .hero-card { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: none; transition: opacity 900ms ease, filter 900ms ease; filter: blur(8px); pointer-events: none; }
+    .hero-card.is-active { opacity: 1; filter: blur(0); pointer-events: auto; z-index: 2; }
+    .hero-card-inner { width: 100%; height: 100%; border: 0; border-radius: 24px; box-shadow: none; }
+    .hero-card-inner img { width: 100%; height: 100%; object-fit: contain; background: #080A14; }
+    .hero-chip { display: none; }
+    .hero-carousel-controls { position: absolute; z-index: 5; inset: auto 14px 12px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+    .hero-carousel-controls button { color: white; background: rgba(8,10,20,.76); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; min-width: 40px; height: 40px; padding: 0 12px; backdrop-filter: blur(12px); }
+    .hero-carousel-dots { display: flex; gap: 8px; }
+    .hero-carousel-dots button { width: 9px; min-width: 9px; height: 9px; padding: 0; border: 0; background: rgba(255,255,255,.5); }
+    .hero-carousel-dots button[aria-current="true"] { width: 25px; background: var(--turq); }
+    .hero-section .scroll-cue { display: none; }
+    @media (max-width: 600px) {
+      .hero-section { padding: 8px 0 28px; }
+      .hero-grid { padding-left: 10px; padding-right: 10px; }
+      .hero-visual-stage { aspect-ratio: 2.333 / 1; border-radius: 18px; }
+      .hero-card-inner { border-radius: 18px; }
+      .hero-card-inner img { object-position: center; }
+      .hero-carousel-controls { bottom: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-card { transition: none; } }
+
+    /* ==========================================================================
+       8. VIDEOS REALES (CARRUSEL MÓVIL SNAP -> 3 COLUMNAS PC)
+       ========================================================================== */
+    .videos-grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 18px;
+      padding: 6px 18px 18px;
+      margin: 0 -18px;
+      scrollbar-width: none;
+    }
+
+    .videos-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .video-card {
+      position: relative;
+      flex: 0 0 77%;
+      max-width: 310px;
+      scroll-snap-align: start;
+      border-radius: 30px;
+      padding: 10px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-card.is-unmuted {
+      border-color: rgba(46, 230, 214, 0.65);
+      box-shadow: 0 24px 60px rgba(46, 230, 214, 0.22);
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0D1122;
+      cursor: pointer;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 20, 0.2) 0%, transparent 35%, rgba(8, 10, 20, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .video-sound-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 10, 20, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .video-card.is-unmuted .video-sound-pill {
+      background: rgba(46, 230, 214, 0.92);
+      color: #061018;
+      border-color: transparent;
+    }
+
+    .video-sound-pill svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .video-card.is-unmuted .eq-bars {
+      display: inline-flex;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      border-radius: 2px;
+      background: currentColor;
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.1s; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 13px; }
+    }
+
+    .video-meta {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .video-client {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .video-caption {
+      margin: 0;
+      font-size: 13.5px;
+      color: #D2D7EB;
+      line-height: 1.35;
+    }
+
+    .carousel-hint {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--turq);
+      margin-top: 6px;
+    }
+
+    .testimonio-wrap {
+      display: none;
+      max-width: 340px;
+      margin: 28px auto 0;
+    }
+
+    .testimonio-wrap.has-video {
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. CÓMO TRABAJAMOS (CON LÍNEA DE PROGRESO AL SCROLL)
+       ========================================================================== */
+    .steps-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .steps-line-track {
+      display: none;
+      position: absolute;
+      top: 46px;
+      left: 16%;
+      right: 16%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .steps-line-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--turq), var(--violet), var(--magenta));
+      transform-origin: left center;
+      transform: scaleX(var(--step-progress, 0));
+      transition: transform 0.15s linear;
+    }
+
+    .steps-vertical-track {
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      left: 35px;
+      width: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .steps-vertical-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--turq), var(--violet), var(--magenta));
+      transform-origin: top center;
+      transform: scaleY(var(--step-progress, 0));
+      transition: transform 0.15s linear;
+    }
+
+    .step-card {
+      position: relative;
+      z-index: 1;
+      padding: 22px 22px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-icon-badge {
+      position: absolute;
+      top: 22px;
+      left: 14px;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(46, 230, 214, 0.24), rgba(139, 92, 246, 0.24));
+      border: 1px solid rgba(46, 230, 214, 0.45);
+      color: var(--turq);
+      box-shadow: 0 8px 22px rgba(46, 230, 214, 0.2);
+    }
+
+    .step-icon-badge svg {
+      width: 24px;
+      height: 24px;
+      animation: stepIconPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes stepIconPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--turq);
+      text-transform: uppercase;
+    }
+
+    .step-card h3 {
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       10. PRECIOS Y PLANES (4 PESTAÑAS + BORDE LUMINOSO GIRATORIO)
+       ========================================================================== */
+    .pricing-tabs-shell {
+      display: flex;
+      justify-content: center;
+    }
+
+    .pricing-tabs {
+      max-width: 100%;
+    }
+
+    .pricing-service-desc {
+      text-align: center;
+      max-width: 600px;
+      margin: -6px auto 26px;
+      font-size: 16px;
+      color: #DCE0F2;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 22px;
+      border-radius: var(--radius-lg);
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    /* Borde luminoso giratorio (gradiente cónico animado) en "Más elegido" */
+    .plan-featured-wrap {
+      position: relative;
+      border-radius: 34px;
+      padding: 2.5px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 64px rgba(46, 230, 214, 0.2),
+        0 12px 42px rgba(139, 92, 246, 0.25);
+    }
+
+    .plan-featured-wrap::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220%;
+      height: 220%;
+      margin-left: -110%;
+      margin-top: -110%;
+      background: conic-gradient(
+        from 0deg,
+        var(--turq) 0deg,
+        var(--violet) 110deg,
+        var(--magenta) 200deg,
+        var(--gold) 280deg,
+        var(--turq) 360deg
+      );
+      animation: spinBorder 5.5s linear infinite;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    .plan-featured-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 24px;
+      border-radius: 31px;
+      background:
+        radial-gradient(circle at top right, rgba(46, 230, 214, 0.15), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.16), transparent 55%),
+        #0D1226;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold), #FF9F43);
+      color: #161002;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(255, 200, 87, 0.35);
+    }
+
+    .plan-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .plan-volume {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--turq);
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 7vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .plan-unit {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15.5px;
+      color: #E4E7F5;
+    }
+
+    .plan-features svg {
+      width: 19px;
+      height: 19px;
+      color: var(--turq);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .plan-cta {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       11. COTIZADOR INTERACTIVO
+       ========================================================================== */
+    .quote-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quote-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quote-card {
+      padding: 22px;
+      border-radius: var(--radius-card);
+    }
+
+    .quote-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quote-label {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quote-tier-pill {
+      display: inline-flex;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(46, 230, 214, 0.14);
+      border: 1px solid rgba(46, 230, 214, 0.3);
+      color: var(--turq);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background: rgba(46, 230, 214, 0.2);
+      border-color: var(--turq);
+    }
+
+    .step-btn:active {
+      transform: scale(0.92);
+    }
+
+    .qty-badge {
+      min-width: 58px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--turq) 0%, var(--violet) var(--pct, 25%), rgba(255, 255, 255, 0.14) var(--pct, 25%));
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--turq);
+      box-shadow: 0 4px 14px rgba(46, 230, 214, 0.55);
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--turq);
+      box-shadow: 0 4px 14px rgba(46, 230, 214, 0.55);
+      cursor: pointer;
+    }
+
+    .redes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .redes-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 13px 15px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      transition: all 0.25s ease;
+    }
+
+    .redes-option.is-active {
+      background: rgba(46, 230, 214, 0.13);
+      border-color: var(--turq);
+      box-shadow: 0 8px 24px rgba(46, 230, 214, 0.2);
+    }
+
+    .redes-option strong {
+      font-family: var(--font-display);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .redes-option span {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .bot-toggle-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px;
+      border-radius: var(--radius-card);
+      text-align: left;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .bot-toggle-card.is-active {
+      border-color: rgba(46, 230, 214, 0.6);
+      background: linear-gradient(135deg, rgba(46, 230, 214, 0.14), rgba(139, 92, 246, 0.12));
+    }
+
+    .toggle-switch {
+      width: 54px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .toggle-switch-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.25s var(--ease-out-expo);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .bot-toggle-card.is-active .toggle-switch {
+      background: var(--turq);
+    }
+
+    .bot-toggle-card.is-active .toggle-switch-knob {
+      transform: translateX(22px);
+      background: #061018;
+    }
+
+    /* Resumen en vivo (sticky en PC) */
+    .quote-summary {
+      padding: 24px 22px;
+      border-radius: var(--radius-lg);
+      border-color: rgba(46, 230, 214, 0.28);
+    }
+
+    .quote-summary-title {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .quote-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .quote-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      color: #E2E6F5;
+    }
+
+    .quote-line strong {
+      font-family: var(--font-display);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .quote-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quote-total-label {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .quote-total-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 8vw, 2.5rem);
+      line-height: 1;
+      color: var(--gold);
+      text-shadow: 0 6px 24px rgba(255, 200, 87, 0.28);
+    }
+
+    .quote-note {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       12. PREGUNTAS FRECUENTES (ACORDEÓN SUAVE)
+       ========================================================================== */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 26px;
+      overflow: hidden;
+      transition: border-color 0.28s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: rgba(46, 230, 214, 0.42);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .faq-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--turq);
+      font-size: 22px;
+      transition: transform 0.32s var(--ease-out-expo), background 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+      background: rgba(46, 230, 214, 0.2);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease-out-expo);
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      margin: 0;
+      padding: 0 22px 20px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       13. CIERRE, PIE DE PÁGINA Y ELEMENTOS FIJOS
+       ========================================================================== */
+    .closing-card {
+      position: relative;
+      overflow: hidden;
+      padding: 44px 22px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      border-color: rgba(46, 230, 214, 0.3);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(46, 230, 214, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.25), transparent 55%),
+        rgba(255, 255, 255, 0.06);
+    }
+
+    .closing-title {
+      font-size: clamp(2rem, 8.5vw, 3.6rem);
+      line-height: 1.04;
+      max-width: 16ch;
+      margin: 0 auto 24px;
+    }
+
+    .closing-btn {
+      min-height: 58px;
+      padding: 0 30px;
+      font-size: 17px;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 5;
+      padding: 36px 0 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(8, 10, 20, 0.72);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--turq);
+      transform: translateY(-2px);
+    }
+
+    /* Barras fijas inferiores en celular (conviven sin taparse) */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 56;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 14, 28, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      transition: transform 0.32s var(--ease-out-expo), opacity 0.28s ease;
+    }
+
+    .mobile-bottom-bar.is-hidden {
+      transform: translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mobile-bottom-bar .btn-pill {
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 14.5px;
+      width: 100%;
+    }
+
+    /* Barra fija exclusiva cuando el usuario está dentro del Cotizador en celular */
+    .cotizador-mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 57;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 10px 10px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 14, 28, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(46, 230, 214, 0.45);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.75), 0 0 26px rgba(46, 230, 214, 0.22);
+      transform: translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s var(--ease-out-expo), opacity 0.28s ease;
+    }
+
+    .cotizador-mobile-bar.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cmb-total-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .cmb-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cmb-total {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    .cotizador-mobile-bar .btn-wa {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Botón flotante de WhatsApp en PC */
+    .desktop-wa-float {
+      display: none;
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 58;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #2EE875, var(--wa));
+      color: #031A0C;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 16px 38px rgba(37, 211, 102, 0.45);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+    }
+
+    .desktop-wa-float:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 22px 44px rgba(37, 211, 102, 0.6);
+    }
+
+    /* ==========================================================================
+       14. TABLET (>= 768px) Y PC (>= 1024px / 1440px)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      :root {
+        --header-h: 72px;
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      .container {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .blob-magenta {
+        display: block;
+      }
+
+      .mobile-bottom-bar,
+      .cotizador-mobile-bar {
+        display: none !important;
+      }
+
+      .desktop-wa-float {
+        display: inline-flex;
+      }
+
+      .section {
+        padding: 88px 0;
+      }
+
+      .section-title {
+        font-size: clamp(2.6rem, 5.2vw, 3.3rem);
+      }
+
+      .brand-logo-img {
+        height: 54px;
+      }
+
+      .hero-section {
+        padding-top: calc(var(--header-h) + 16px);
+        padding-bottom: 22px;
+      }
+
+      .header-cta {
+        min-height: 44px;
+        padding: 0 20px;
+        font-size: 14.5px;
+      }
+
+      .hero-title {
+        font-size: 64px;
+        max-width: 15ch;
+      }
+
+      .hero-sub {
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        max-width: none;
+      }
+
+      .hero-actions .btn-pill {
+        min-height: 52px;
+        padding: 0 26px;
+        font-size: 16px;
+        width: auto;
+      }
+
+      .hero-badge {
+        padding: 5px 11px;
+        font-size: 12.5px;
+      }
+
+      .hero-visual-stage {
+        max-width: 610px;
+        height: 310px;
+      }
+
+      .hero-card {
+        border-radius: 28px;
+        padding: 7px;
+      }
+
+      .hero-card-inner {
+        border-radius: 22px;
+      }
+
+      .hero-chip {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+
+      .chip-4 {
+        display: inline-flex;
+      }
+
+      .gallery-mosaic {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .videos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow-x: visible;
+        scroll-snap-type: none;
+        padding: 0;
+        margin: 0;
+        gap: 22px;
+      }
+
+      .video-card {
+        flex: initial;
+        max-width: none;
+      }
+
+      .carousel-hint {
+        display: none;
+      }
+
+      .steps-vertical-track {
+        display: none;
+      }
+
+      .steps-line-track {
+        display: block;
+      }
+
+      .steps-wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .step-card {
+        padding: 28px 24px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .step-icon-badge {
+        position: static;
+        width: 58px;
+        height: 58px;
+        border-radius: 20px;
+        margin-bottom: 6px;
+      }
+
+      .redes-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .closing-card {
+        padding: 68px 48px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+        text-align: left;
+      }
+
+      .hero-copy {
+        text-align: left;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .hero-actions,
+      .hero-badges {
+        justify-content: flex-start;
+      }
+
+      .hero-visual-stage {
+        max-width: none;
+        height: 390px;
+      }
+
+      .hero-card-center {
+        width: 78%;
+      }
+
+      .hero-card-left,
+      .hero-card-right {
+        width: 58%;
+      }
+
+      .plans-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: center;
+      }
+
+      .plan-featured-wrap {
+        transform: scale(1.03);
+      }
+
+      .quote-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+      }
+
+      .quote-summary {
+        position: sticky;
+        top: calc(var(--header-h) + 22px);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .hero-title {
+        font-size: clamp(4.25rem, 6.11vw, 5.5rem); /* 88px exactos a 1440px */
+      }
+
+      .section-title {
+        font-size: 54px;
+      }
+    }
+
+    /* ==========================================================================
+       15. ACCESIBILIDAD DE MOVIMIENTO (prefers-reduced-motion)
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .js-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+
+      .hero-word {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+
+      #splash-screen {
+        display: none !important;
+      }
+
+      #cursor-glow,
+      .btn-sheen::after {
+        display: none !important;
+      }
+
+      .hero-sweep-before {
+        clip-path: inset(0 50% 0 0) !important;
+      }
+
+      .hero-sweep-bar {
+        left: 50% !important;
+      }
+    }
+
+    /* Mantener el banner legible y a ancho completo en cada breakpoint */
+    .hero-section { padding-top: 10px !important; padding-bottom: 28px !important; }
+    .hero-grid { display: block !important; grid-template-columns: none !important; text-align: center; }
+    .hero-copy { display: none !important; }
+    .hero-visual-stage { width: 100%; max-width: 1440px !important; height: auto !important; aspect-ratio: 2.333 / 1; }
+    .hero-card-left, .hero-card-right, .hero-card-center { width: 100% !important; }
+    @media (max-width: 600px) {
+      .hero-section { padding-top: 8px !important; }
+      .hero-grid { padding-left: 10px; padding-right: 10px; }
+      .hero-visual-stage { aspect-ratio: 2.333 / 1; }
+    }
+    /* Separación compacta y planes deslizable en celular */
+    .section { padding-block: 34px !important; }
+    .hero-section { padding-bottom: 12px !important; }
+    .brands-section { padding-block: 24px !important; }
+    .brands-marquee-wrap { margin-block: 12px 16px; }
+    .plans-hint { display: none; text-align: center; margin: 8px auto 0; color: var(--turq); }
+    @media (max-width: 767px) {
+      .plans-grid {
+        display: flex !important;
+        gap: 14px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 18px;
+        padding: 8px 18px 20px;
+        margin: 0 -18px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--turq) rgba(255,255,255,.1);
+        -webkit-overflow-scrolling: touch;
+      }
+      .plans-grid > .plan-card,
+      .plans-grid > .plan-featured-wrap {
+        flex: 0 0 min(88%, 350px);
+        min-width: 0;
+        scroll-snap-align: center;
+      }
+      .plans-grid .plan-featured-inner { min-height: 100%; }
+      .plans-hint { display: block; }
+    }
+    @media (min-width: 768px) { .section { padding-block: 52px !important; } }
+    .plans-builder-cta { display: flex; width: max-content; max-width: 100%; margin: 16px auto 0; }
+    .hero-carousel-controls { position: relative; inset: auto; margin: 8px auto 0; }
+    @media (max-width: 1439px) { .desktop-nav { display: none !important; } }
+    @media (min-width: 1440px) { .desktop-nav { position: absolute; right: 170px; top: 50%; transform: translateY(-50%); gap: 0; } .desktop-nav a { padding-inline: 8px; font-size: 13px; } }
+    /* Encabezado despejado y carrusel con banners completos y siguiente lámina visible */
+    @media (max-width: 767px) {
+      .header-cta { display: none !important; }
+      .header-brand-title { font-size: 15px; letter-spacing: .045em; }
+      .mobile-bottom-bar { grid-template-columns: 1fr; }
+      .mobile-bottom-bar .btn-pill { min-height: 46px; }
+      .section { padding-block: 22px !important; }
+      .section-head { margin-bottom: 16px; }
+      .brands-section { padding-block: 18px !important; }
+      .hero-section { min-height: 0 !important; display: block !important; padding-top: calc(var(--header-h) + 8px) !important; padding-bottom: 14px !important; }
+    }
+    @media (min-width: 768px) { .section { padding-block: 42px !important; } }
+    .hero-visual-stage { height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; overflow: hidden; touch-action: pan-y; }
+    .hero-fan-track { position: relative !important; inset: auto !important; display: flex !important; align-items: flex-start; gap: 12px; width: 100%; height: auto !important; transition: transform 650ms cubic-bezier(.2,.75,.25,1); will-change: transform; }
+    .hero-card { position: relative !important; inset: auto !important; flex: 0 0 calc(100% - 88px); width: auto !important; height: auto !important; aspect-ratio: 2.333 / 1; margin: 0; padding: 0; border: 0; border-radius: 18px; animation: none !important; opacity: 1; filter: none; transform: none !important; transition: none; }
+    .hero-card.is-active { opacity: 1; filter: none; }
+    .hero-card-inner { width: 100%; height: 100%; border: 0; border-radius: inherit; overflow: hidden; background: #080A14; }
+    .hero-card-inner img { width: 100%; height: 100%; object-fit: contain !important; object-position: center; background: #080A14; user-select: none; -webkit-user-drag: none; }
+    .hero-carousel-controls { position: relative; inset: auto; margin: 8px auto 0; }
+    @media (max-width: 767px) {
+      .hero-card { flex-basis: calc(100% - 28px); border-radius: 14px; }
+      .hero-carousel-controls { margin-top: 5px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Barra de progreso de scroll -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Pantalla de entrada rápida (máximo 1 segundo) -->
+  <div id="splash-screen" aria-hidden="true">
+    <div class="splash-pulse">
+      <img id="splash-logo-img" class="splash-logo" src="assets/img/lilu-studio-logo.webp" alt="">
+      <span id="splash-logo-text" class="splash-wordmark" hidden>Lilu Studio</span>
+    </div>
+  </div>
+
+  <!-- Fondo global vivo: manchas difuminadas + canvas de partículas + grano -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="aurora-blob blob-turq"></div>
+    <div class="aurora-blob blob-violet"></div>
+    <div class="aurora-blob blob-magenta"></div>
+  </div>
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       ENCABEZADO FIJO
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="Lilu Studio - Ir al inicio">
+        <img id="header-logo-img" class="brand-logo-img" src="assets/img/lilu-studio-logo.webp" alt="Logo Lilu Studio" width="1536" height="1024">
+        <span id="header-logo-text" class="brand-fallback-text" hidden>Lilu Studio</span>
+      </a>
+
+      <a class="header-brand-title" href="#hero" aria-label="Lilu Studio, inicio">Lilu Studio</a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#antes-despues">Antes y después</a>
+        <a href="#videos">Videos</a>
+        <a href="#precios">Precios</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#cotizador" class="btn-pill btn-primary btn-sheen header-cta" data-magnetic>Cotizar gratis</a>
+        <button type="button" class="menu-toggle" id="menu-open-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel móvil a pantalla completa -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="brand-fallback-text">Lilu Studio</span>
+      <button type="button" class="menu-close" id="menu-close-btn" aria-label="Cerrar menú">&times;</button>
+    </div>
+
+    <nav class="mobile-menu-links" aria-label="Menú móvil">
+      <a href="#antes-despues" class="mobile-nav-link">Antes y después</a>
+      <a href="#videos" class="mobile-nav-link">Videos</a>
+      <a href="#precios" class="mobile-nav-link">Precios</a>
+      <a href="#cotizador" class="mobile-nav-link">Cotizador</a>
+      <a href="#preguntas" class="mobile-nav-link">Preguntas</a>
+    </nav>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <a id="mobile-menu-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-wa btn-sheen" style="width:100%;">
+        Escribir por WhatsApp
+      </a>
+      <p style="margin:0; text-align:center; font-size:13.5px;">Vamos hasta tu bodega o local en Colombia</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO / BANNER ANIMADO
+         ====================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-video-bg-wrap" id="hero-video-bg-wrap" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-visual-stage" id="hero-visual-stage" role="group" aria-roledescription="carrusel" aria-label="Banners de servicios. Desliza para ver las opciones." tabindex="0">
+          <div class="hero-fan-track" id="hero-fan-track">
+            <article class="hero-card is-active"><div class="hero-card-inner"><img src="assets/img/banner-videos.webp" alt="Videos de alto impacto para redes sociales, producción grabada en tu local" width="2560" height="1097" fetchpriority="high" draggable="false"></div></article>
+            <article class="hero-card"><div class="hero-card-inner"><img src="assets/img/banner-fotos.webp" alt="Fotografía profesional de producto para redes, catálogos y estados" width="2560" height="1097" loading="lazy" draggable="false"></div></article>
+            <article class="hero-card"><div class="hero-card-inner"><img src="assets/img/banner-redes.webp" alt="Planes de manejo profesional de redes sociales" width="2560" height="1097" loading="lazy" draggable="false"></div></article>
+            <article class="hero-card"><div class="hero-card-inner"><img src="assets/img/banner-ia.webp" alt="Agentes de inteligencia artificial para automatizar ventas y atención" width="2560" height="1097" loading="lazy" draggable="false"></div></article>
+          </div>
+        </div>
+      </div>
+
+      <a href="#cotizador" class="scroll-cue" aria-label="Desliza hacia abajo">
+        <span>Desliza</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         2. ELIGE TU PLAN
+         ====================================================================== -->
+    <section class="section" id="precios">
+      <div class="container" data-stagger>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Planes para cada etapa</span>
+          <h2 class="section-title">Elige el plan ideal <span class="text-grad">para tu negocio</span></h2>
+          <p class="section-sub">Compara las opciones y elige el servicio que mejor acompaña el crecimiento de tu marca.</p>
+        </div>
+
+        <div class="pricing-tabs-shell" data-reveal>
+          <div class="pill-tabs pricing-tabs" role="tablist" aria-label="Servicios y tarifas" id="pricing-tabs"></div>
+        </div>
+
+        <p class="pricing-service-desc" id="pricing-service-desc" data-reveal></p>
+
+        <div class="plans-grid" id="plans-grid" data-reveal role="group" aria-label="Paquetes disponibles" tabindex="0"></div>
+        <p class="carousel-hint plans-hint">Desliza para comparar los paquetes →</p>
+        <a href="#cotizador" class="btn-pill btn-primary btn-sheen plans-builder-cta">Armar mi paquete a medida</a>
+      </div>
+    </section>
+
+
+    <section class="section brands-section" id="marcas">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:18px;" data-reveal>
+          <span class="eyebrow">Confianza real</span>
+          <h2 class="section-title">Marcas e importadoras que ya <span class="text-grad">trabajan</span> con nosotros</h2>
+        </div>
+      </div>
+
+      <div class="brands-marquee-wrap" aria-label="Marcas clientes de Lilu Studio">
+        <div class="brands-track" id="brands-marquee-track"></div>
+      </div>
+
+      <div class="container">
+        <div class="glass brands-plus-card" data-reveal>
+          <div class="brands-plus-num text-gold">+<span data-count="20">20</span></div>
+          <div>
+            <strong style="display:block; color:var(--text); font-family:var(--font-display); font-size:19px;">Más de 20 marcas</strong>
+            <span style="font-size:14.5px; color:var(--muted);">Importadores, mayoristas y tiendas en Colombia venden con nuestro contenido.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. VIDEOS REALES
+         ====================================================================== -->
+    <section class="section" id="videos">
+      <div class="container" data-stagger>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Producción en terreno</span>
+          <h2 class="section-title"><span class="text-grad">Videos</span> que grabamos con nuestros clientes</h2>
+          <p class="section-sub">Te damos el guión, grabamos en tu negocio y editamos con subtítulos y ritmo para redes. Toca un video para escucharlo.</p>
+        </div>
+
+        <div class="videos-grid" id="videos-grid" data-reveal></div>
+        <p class="carousel-hint" aria-hidden="true">Desliza para ver más videos →</p>
+
+        <!-- Testimonio opcional (aparece solo si existe assets/video/testimonio-cliente-1.mp4) -->
+        <div class="testimonio-wrap" id="testimonio-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ANTES Y DESPUÉS
+         ====================================================================== -->
+    <section class="section" id="antes-despues">
+      <div class="container" data-stagger>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Transformación real</span>
+          <h2 class="section-title">Así queda tu producto <span class="text-grad">después</span> del estudio</h2>
+          <p class="section-sub">Mueve la barra. A la izquierda la foto original del local, a la derecha el resultado final.</p>
+        </div>
+
+        <div style="display:flex; justify-content:center;" data-reveal>
+          <div class="pill-tabs" role="tablist" aria-label="Categorías antes y después" id="ba-tabs">
+            <button type="button" class="pill-tab" role="tab" aria-selected="true" data-ba-key="tech">Tecnología</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ba-key="belleza">Belleza</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ba-key="hogar">Hogar y regalos</button>
+          </div>
+        </div>
+
+        <div class="glass ba-shell" data-reveal>
+          <div class="ba-stage" id="ba-stage" style="--pos: 50%;">
+            <div class="ba-layer ba-layer-after" id="ba-after-wrap">
+              <img id="ba-after-img" src="assets/img/tecnologia-despues.webp" alt="Foto final de estudio de producto tecnológico" width="1920" height="1072" loading="lazy">
+            </div>
+            <div class="ba-layer ba-layer-before" id="ba-before-wrap">
+              <img id="ba-before-img" src="assets/img/tecnologia-antes.webp" alt="Foto original tomada en el local de producto tecnológico" width="1920" height="1072" loading="lazy">
+            </div>
+
+            <span class="ba-label ba-label-before">Antes</span>
+            <span class="ba-label ba-label-after">Después</span>
+
+            <div class="ba-divider" aria-hidden="true">
+              <div class="ba-handle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-10px;"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+
+            <input type="range" min="0" max="100" value="50" class="ba-range" id="ba-range" aria-label="Desliza para comparar la foto original y el resultado de estudio">
+          </div>
+        </div>
+
+        <!-- Galería en mosaico opcional (aparece automáticamente si existen galeria-01..12.jpg) -->
+        <div class="optional-gallery-wrap" id="optional-gallery-wrap">
+          <h3 class="font-display" style="text-align:center; font-size:24px; margin-bottom:6px;">Más resultados de estudio</h3>
+          <p style="text-align:center; margin:0; font-size:15px;">Toca cualquier imagen para verla en grande.</p>
+          <div class="gallery-mosaic" id="gallery-mosaic"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CÓMO TRABAJAMOS
+         ====================================================================== -->
+    <section class="section" id="proceso">
+      <div class="container" data-stagger>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Sin complicaciones</span>
+          <h2 class="section-title">Cómo <span class="text-grad">trabajamos</span> contigo</h2>
+          <p class="section-sub">No tienes que saber de cámaras ni edición. Nosotros nos encargamos de todo de principio a fin.</p>
+        </div>
+
+        <div class="steps-wrapper" id="steps-wrapper">
+          <div class="steps-line-track" aria-hidden="true"><div class="steps-line-fill"></div></div>
+          <div class="steps-vertical-track" aria-hidden="true"><div class="steps-vertical-fill"></div></div>
+
+          <article class="glass step-card" data-tilt data-reveal>
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="step-num">Paso 01</span>
+            <h3>Vamos a tu bodega o local</h3>
+            <p>Llevamos el guión, dirigimos la grabación y fotografiamos tus productos.</p>
+          </article>
+
+          <article class="glass step-card" data-tilt data-reveal>
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="step-num">Paso 02</span>
+            <h3>Editamos en estudio</h3>
+            <p>Videos con subtítulos y efectos, fotos con fondo y textos de venta.</p>
+          </article>
+
+          <article class="glass step-card" data-tilt data-reveal>
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <span class="step-num">Paso 03</span>
+            <h3>Recibes todo listo</h3>
+            <p>Material para publicar y llenar tu WhatsApp de pedidos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PRECIOS Y PLANES
+         ====================================================================== -->
+    <!-- Cinta separadora -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">ARMA TU PAQUETE A LA MEDIDA <span class="marquee-dot">•</span> ENTRE MÁS PIDES MENOS PAGAS <span class="marquee-dot">•</span> ATENCIÓN DIRECTA EN WHATSAPP <span class="marquee-dot">•</span></span>
+        <span class="marquee-item">ARMA TU PAQUETE A LA MEDIDA <span class="marquee-dot">•</span> ENTRE MÁS PIDES MENOS PAGAS <span class="marquee-dot">•</span> ATENCIÓN DIRECTA EN WHATSAPP <span class="marquee-dot">•</span></span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         7. COTIZADOR INTERACTIVO
+         ====================================================================== -->
+    <section class="section" id="cotizador">
+      <div class="container" data-stagger>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Cotizador en vivo</span>
+          <h2 class="section-title">Arma tu <span class="text-grad">paquete</span></h2>
+          <p class="section-sub">Entre más pides, menos pagas por cada pieza.</p>
+        </div>
+
+        <div class="quote-layout" data-reveal>
+          <div class="quote-controls">
+            <!-- Control Videos -->
+            <div class="glass quote-card">
+              <div class="quote-row-top">
+                <label for="q-videos-range" class="quote-label">Videos</label>
+                <span class="quote-tier-pill" id="q-videos-tier">$180.000 c/u</span>
+              </div>
+              <div class="stepper-row">
+                <button type="button" class="step-btn" id="q-videos-minus" aria-label="Restar un video">−</button>
+                <input type="range" id="q-videos-range" class="range-slider" min="0" max="40" value="10" aria-label="Cantidad de videos">
+                <button type="button" class="step-btn" id="q-videos-plus" aria-label="Sumar un video">+</button>
+                <span class="qty-badge" id="q-videos-qty">10</span>
+              </div>
+            </div>
+
+            <!-- Control Fotos -->
+            <div class="glass quote-card">
+              <div class="quote-row-top">
+                <label for="q-fotos-range" class="quote-label">Fotos de producto</label>
+                <span class="quote-tier-pill" id="q-fotos-tier">$25.000 c/u</span>
+              </div>
+              <div class="stepper-row">
+                <button type="button" class="step-btn" id="q-fotos-minus" aria-label="Restar una foto">−</button>
+                <input type="range" id="q-fotos-range" class="range-slider" min="0" max="50" value="10" aria-label="Cantidad de fotos">
+                <button type="button" class="step-btn" id="q-fotos-plus" aria-label="Sumar una foto">+</button>
+                <span class="qty-badge" id="q-fotos-qty">10</span>
+              </div>
+            </div>
+
+            <!-- Control Manejo de redes -->
+            <div class="glass quote-card">
+              <div class="quote-row-top">
+                <span class="quote-label">Manejo de redes (mensual)</span>
+              </div>
+              <div class="redes-grid" id="q-redes-group" role="radiogroup" aria-label="Plan de manejo de redes mensual">
+                <button type="button" class="redes-option is-active" role="radio" aria-checked="true" data-redes-plan="Ninguno" data-redes-price="0">
+                  <strong>Ninguno</strong>
+                  <span>$0</span>
+                </button>
+                <button type="button" class="redes-option" role="radio" aria-checked="false" data-redes-plan="Básico" data-redes-price="250000">
+                  <strong>Básico</strong>
+                  <span>$250.000</span>
+                </button>
+                <button type="button" class="redes-option" role="radio" aria-checked="false" data-redes-plan="Intermedio" data-redes-price="420000">
+                  <strong>Intermedio</strong>
+                  <span>$420.000</span>
+                </button>
+                <button type="button" class="redes-option" role="radio" aria-checked="false" data-redes-plan="Pro" data-redes-price="600000">
+                  <strong>Pro</strong>
+                  <span>$600.000</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Control Bot WhatsApp -->
+            <button type="button" class="glass bot-toggle-card" id="q-bot-toggle" role="switch" aria-checked="false">
+              <div>
+                <div class="quote-label" style="margin-bottom:3px;">Bot de ventas en WhatsApp</div>
+                <div style="font-size:14.5px; color:var(--muted);">Responde al instante y envía tu catálogo 24/7 (<strong class="text-gold">+$450.000</strong>)</div>
+              </div>
+              <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-knob"></span></span>
+            </button>
+          </div>
+
+          <!-- Resumen en vivo -->
+          <aside class="glass quote-summary" aria-label="Resumen de cotización">
+            <h3 class="quote-summary-title">Tu resumen estimado</h3>
+            <div class="quote-breakdown" id="q-breakdown"></div>
+            <div class="quote-total-row">
+              <span class="quote-total-label">Total estimado</span>
+              <span class="quote-total-value" id="q-total-display">$2.050.000</span>
+            </div>
+            <a href="#" id="q-wa-btn" target="_blank" rel="noopener noreferrer" class="btn-pill btn-wa btn-sheen" style="width:100%;" data-magnetic>
+              Pedir por WhatsApp
+            </a>
+            <p class="quote-note">No pagas nada aquí. Te atendemos directo por WhatsApp.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. PREGUNTAS FRECUENTES
+         ====================================================================== -->
+    <section class="section" id="preguntas">
+      <div class="container" data-stagger>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Dudas comunes</span>
+          <h2 class="section-title">Preguntas <span class="text-grad">frecuentes</span></h2>
+        </div>
+
+        <div class="faq-list" id="faq-list" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. CIERRE
+         ====================================================================== -->
+    <section class="section" id="cierre">
+      <div class="container" data-reveal>
+        <div class="glass closing-card">
+          <h2 class="closing-title">¿Listo para que tu mercancía <span class="text-grad">se venda sola?</span></h2>
+          <p class="section-sub" style="margin-bottom:26px;">
+            Escríbenos ahora, cuéntanos qué vendes y te ayudamos a elegir el paquete ideal para tu negocio.
+          </p>
+          <a href="#cotizador" class="btn-pill btn-primary btn-sheen closing-btn" data-magnetic>
+            Cotizar gratis y armar mi paquete
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PIE DE PÁGINA
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img id="footer-logo-img" class="footer-logo" src="assets/img/lilu-studio-logo.webp" alt="Logo Lilu Studio" width="1536" height="1024" loading="lazy">
+        <span id="footer-logo-text" class="brand-fallback-text" hidden>Lilu Studio</span>
+      </div>
+
+      <p class="footer-copy">© 2026 Lilu Studio Colombia</p>
+
+      <div class="footer-social">
+        <a id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram de Lilu Studio">
+          Instagram
+        </a>
+        <a id="social-tiktok" href="#" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="TikTok de Lilu Studio">
+          TikTok
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra fija inferior en celular (general) -->
+  <div class="mobile-bottom-bar" id="mobile-fixed-bar" aria-label="Acciones rápidas">
+    <a href="#cotizador" class="btn-pill btn-primary btn-sheen">Cotizar gratis</a>
+
+  </div>
+
+  <!-- Barra fija inferior en celular (solo visible dentro del cotizador) -->
+  <div class="cotizador-mobile-bar" id="cotizador-mobile-bar" aria-label="Total del cotizador">
+    <div class="cmb-total-wrap">
+      <span class="cmb-label">Total estimado</span>
+      <span class="cmb-total" id="q-mobile-total">$2.050.000</span>
+    </div>
+    <a href="#" id="q-mobile-wa-btn" target="_blank" rel="noopener noreferrer" class="btn-pill btn-wa btn-sheen">
+      Pedir por WhatsApp
+    </a>
+  </div>
+
+  <!-- Botón flotante WhatsApp en PC -->
+  <a href="#" id="desktop-wa-float" target="_blank" rel="noopener noreferrer" class="desktop-wa-float btn-sheen" aria-label="Cotiza por WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Lightbox para galería opcional -->
+  <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Fotografía de estudio Lilu Studio">
+  </div>
+
+  <!-- ========================================================================
+       SCRIPT ÚNICO CON SECCIÓN CONFIG CENTRALIZADA AL INICIO
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       CONFIGURACIÓN PRINCIPAL (edita aquí número, rutas, textos, precios y redes)
+       ======================================================================== */
+    const CONFIG = {
+      whatsapp: {
+        numero: "573163026089", // Número sin "+" ni espacios
+        mensajeGeneral: "Hola Lilu Studio, quiero información para grabar videos y fotos de mis productos. ¿Me ayudan por favor?"
+      },
+      redes: {
+        instagram: "https://instagram.com/lilustudio.co",
+        tiktok: "https://tiktok.com/@lilustudio.co"
+      },
+      // Activa o desactiva la autodetección de archivos opcionales que aún no hayas subido
+      opcionales: {
+        detectarFavicon: true,
+        detectarHeroVideo: true,
+        detectarLogosMarcas: true,
+        detectarGaleria: true,
+        detectarTestimonio: true
+      },
+      // Rutas de archivos: primero se intenta la ruta real detectada y como respaldo el nombre corto estándar
+      archivos: {
+        faviconOpcional: "assets/img/favicon.png",
+        logoLilu: [
+          "assets/img/lilu-studio-logo.webp",
+          "assets/img/logo-lilu-studio.png"
+        ],
+        heroVideoVertical: "assets/video/hero-fondo-vertical.mp4",
+        heroVideoHorizontal: "assets/video/hero-fondo-horizontal.mp4",
+        heroPoster: "assets/img/hero-fondo-poster.jpg",
+        antesDespues: {
+          tech: {
+            nombre: "Tecnología",
+            antes: ["assets/img/tecnologia-antes.webp"],
+            despues: ["assets/img/tecnologia-despues.webp"]
+          },
+          belleza: {
+            nombre: "Belleza",
+            antes: ["assets/img/belleza-antes.webp"],
+            despues: ["assets/img/belleza-despues.webp"]
+          },
+          hogar: {
+            nombre: "Hogar y regalos",
+            antes: ["assets/img/hogar-antes.webp"],
+            despues: ["assets/img/hogar-despues.webp"]
+          }
+        },
+        videosClientes: [
+          {
+            id: "lazer",
+            marca: "LAZER",
+            descripcion: "Grabado en bodega, editado en estudio",
+            fuentes: ["assets/video/LAZER-web.mp4"]
+          },
+          {
+            id: "teclop",
+            marca: "TECLOP",
+            descripcion: "Grabado en bodega, editado en estudio",
+            fuentes: ["assets/video/TECLOP-web.mp4"]
+          },
+          {
+            id: "cardenas-tv",
+            marca: "Cárdenas TV",
+            descripcion: "Grabado en bodega, editado en estudio",
+            fuentes: ["assets/video/CARDENAS-TV-web.mp4"]
+          }
+        ],
+        testimonioOpcional: "assets/video/testimonio-cliente-1.mp4",
+        marcas: [
+          { nombre: "LAZER", logo: "assets/img/logo-lazer.png" },
+          { nombre: "TECLOP", logo: "assets/img/logo-teclop.png" },
+          { nombre: "Cárdenas TV", logo: "assets/img/logo-cardenas-tv.png" },
+          { nombre: "Compra Fácil", logo: "assets/img/logo-compra-facil.png" },
+          { nombre: "BUGO", logo: "assets/img/logo-bugo.png" },
+          { nombre: "WEIBO", logo: "assets/img/logo-weibo.png" }
+        ],
+        galeriaPatron: {
+          carpeta: "assets/img/",
+          prefijo: "galeria-",
+          extension: ".jpg",
+          max: 12
+        }
+      },
+      // Planes y precios exactos en pesos colombianos
+      servicios: [
+        {
+          id: "videos",
+          tab: "Videos",
+          descripcion: "Vamos a tu negocio, grabamos con guión y editamos en estudio.",
+          planes: [
+            {
+              nombre: "Básico",
+              volumen: "10 videos",
+              precio: "$1.800.000 COP",
+              subprecio: "$180.000 cada uno",
+              destacado: false,
+              beneficios: [
+                "Visita para grabar",
+                "10 guiones listos",
+                "Edición con subtítulos",
+                "Entrega lista para subir"
+              ]
+            },
+            {
+              nombre: "Intermedio",
+              volumen: "20 videos",
+              precio: "$2.500.000 COP",
+              subprecio: "$125.000 cada uno, ahorras 30%",
+              destacado: true,
+              etiqueta: "Más elegido",
+              beneficios: [
+                "Jornadas de grabación",
+                "20 guiones de venta",
+                "Edición dinámica con efectos",
+                "Entrega prioritaria"
+              ]
+            },
+            {
+              nombre: "Pro",
+              volumen: "30 videos",
+              precio: "$3.200.000 COP",
+              subprecio: "$106.600 cada uno",
+              destacado: false,
+              beneficios: [
+                "Un video diario por mes",
+                "Dirección de cámara",
+                "Edición estilo marca líder",
+                "Ideal para pauta fuerte"
+              ]
+            }
+          ]
+        },
+        {
+          id: "fotos",
+          tab: "Fotos de producto",
+          descripcion: "Fotografiamos tu producto y lo dejamos listo para catálogo y pauta.",
+          planes: [
+            {
+              nombre: "Básico",
+              volumen: "10 fotos",
+              precio: "$250.000 COP",
+              subprecio: "$25.000 cada una",
+              destacado: false,
+              beneficios: [
+                "Fondo blanco o de estudio",
+                "Luz, color y nitidez",
+                "Listas para catálogo",
+                "Entrega rápida"
+              ]
+            },
+            {
+              nombre: "Intermedio",
+              volumen: "20 fotos",
+              precio: "$420.000 COP",
+              subprecio: "$21.000 cada una",
+              destacado: true,
+              etiqueta: "Más elegido",
+              beneficios: [
+                "Fotos con textos y ofertas",
+                "Escenarios según tu producto",
+                "Para catálogos mayoristas",
+                "Alta definición"
+              ]
+            },
+            {
+              nombre: "Pro",
+              volumen: "30 fotos",
+              precio: "$580.000 COP",
+              subprecio: "$19.300 cada una",
+              destacado: false,
+              beneficios: [
+                "Varios ángulos",
+                "Banners para redes y tienda",
+                "Máximo ahorro por referencia",
+                "Piezas listas para vender"
+              ]
+            }
+          ]
+        },
+        {
+          id: "bots",
+          tab: "Bots de ventas",
+          descripcion: "Asistentes en WhatsApp que responden y cotizan todo el día.",
+          planes: [
+            {
+              nombre: "Catálogo",
+              volumen: "Bots de ventas 24/7",
+              precio: "desde $450.000 COP",
+              subprecio: "Pago único de configuración",
+              destacado: false,
+              beneficios: [
+                "Responde al instante",
+                "Envía tu catálogo",
+                "Filtra interesados",
+                "Funciona en WhatsApp"
+              ]
+            },
+            {
+              nombre: "Mayorista",
+              volumen: "Bots de ventas 24/7",
+              precio: "desde $750.000 COP",
+              subprecio: "Favorito de importadores",
+              destacado: true,
+              etiqueta: "Más elegido",
+              beneficios: [
+                "Cotiza por cantidad",
+                "WhatsApp e Instagram",
+                "Seguimiento a clientes",
+                "Cierra pedidos"
+              ]
+            },
+            {
+              nombre: "Full",
+              volumen: "Bots de ventas 24/7",
+              precio: "Cotización personalizada",
+              subprecio: "Para alto volumen",
+              destacado: false,
+              beneficios: [
+                "Conexión con inventario",
+                "Varias líneas",
+                "Entrenado con tu empresa",
+                "Soporte dedicado"
+              ]
+            }
+          ]
+        },
+        {
+          id: "redes",
+          tab: "Manejo de redes",
+          descripcion: "Publicamos tus videos y fotos con textos de venta.",
+          planes: [
+            {
+              nombre: "Básico",
+              volumen: "Manejo mensual",
+              precio: "$250.000 COP",
+              subprecio: "al mes",
+              destacado: false,
+              beneficios: [
+                "Publicamos tu contenido",
+                "Textos de venta",
+                "Calendario ordenado",
+                "Instagram y TikTok"
+              ]
+            },
+            {
+              nombre: "Intermedio",
+              volumen: "Manejo mensual",
+              precio: "$420.000 COP",
+              subprecio: "al mes",
+              destacado: true,
+              etiqueta: "Más elegido",
+              beneficios: [
+                "Todo lo del Básico",
+                "Perfil y biografía",
+                "Hashtags estratégicos",
+                "Horas pico"
+              ]
+            },
+            {
+              nombre: "Pro",
+              volumen: "Manejo mensual",
+              precio: "$600.000 COP",
+              subprecio: "al mes",
+              destacado: false,
+              beneficios: [
+                "Todo lo del Intermedio",
+                "Respuesta a comentarios",
+                "Reporte mensual",
+                "Montaje de campañas en Meta Ads (Facebook e Instagram) y TikTok Ads",
+                "La inversión en pauta se cotiza aparte",
+                "Asesoría de crecimiento"
+              ]
+            }
+          ]
+        }
+      ],
+      cotizador: {
+        videosInicial: 10,
+        videosMax: 40,
+        fotosInicial: 10,
+        fotosMax: 50,
+        botPrecio: 450000,
+        tarifaVideo: function (qty) {
+          if (qty <= 0) return 0;
+          if (qty <= 10) return 180000;
+          if (qty <= 20) return 125000;
+          return 107000;
+        },
+        tarifaFoto: function (qty) {
+          if (qty <= 0) return 0;
+          if (qty <= 10) return 25000;
+          if (qty <= 20) return 21000;
+          return 19500;
+        }
+      },
+      preguntas: [
+        {
+          q: "¿Tengo que saber grabar o editar?",
+          a: "No. Nosotros llevamos el guión, dirigimos la grabación y hacemos la edición."
+        },
+        {
+          q: "¿En qué ciudades trabajan?",
+          a: "Escríbenos por WhatsApp con tu ciudad y te confirmamos la visita."
+        },
+        {
+          q: "¿Cuánto tardan en entregar?",
+          a: "Depende del plan. Al cotizar te damos la fecha de entrega."
+        },
+        {
+          q: "¿Puedo pedir solo fotos o solo videos?",
+          a: "Sí. Cada servicio se contrata por separado o en paquete."
+        }
+      ]
+    };
+
+    /* ========================================================================
+       UTILIDADES COMPARTIDAS
+       ======================================================================== */
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isDesktopPointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      function formatCOP(val) {
+        return "$" + Math.round(val).toLocaleString("es-CO");
+      }
+
+      function buildWaUrl(text) {
+        return "https://wa.me/" + CONFIG.whatsapp.numero + "?text=" + encodeURIComponent(text);
+      }
+
+      function createMissingBox(pathLabel) {
+        const box = document.createElement("div");
+        box.className = "missing-asset-box";
+        box.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+          '<strong>Falta el archivo</strong>' +
+          '<code>' + escapeHtml(pathLabel) + '</code>';
+        return box;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      // Carga una imagen probando rutas alternativas antes de mostrar recuadro de faltante
+      function loadImageWithFallback(imgEl, candidates, onAllFailed) {
+        let index = 0;
+        const list = Array.isArray(candidates) ? candidates : [candidates];
+        imgEl.onerror = function () {
+          index += 1;
+          if (index < list.length) {
+            imgEl.src = encodeURI(list[index]);
+          } else {
+            imgEl.onerror = null;
+            if (onAllFailed) onAllFailed(list[list.length - 1]);
+          }
+        };
+        imgEl.src = encodeURI(list[0]);
+      }
+
+      function replaceWithMissingPlaceholder(targetEl, pathLabel) {
+        if (!targetEl || !targetEl.parentNode) return;
+        const parent = targetEl.parentNode;
+        if (parent.querySelector(".missing-asset-box")) return;
+        targetEl.style.display = "none";
+        parent.appendChild(createMissingBox(pathLabel));
+      }
+
+      function probeImage(url) {
+        return new Promise(function (resolve) {
+          const tester = new Image();
+          tester.onload = function () { resolve(url); };
+          tester.onerror = function () { resolve(null); };
+          tester.src = encodeURI(url);
+        });
+      }
+
+      function probeVideo(url) {
+        return new Promise(function (resolve) {
+          const vid = document.createElement("video");
+          let settled = false;
+          function done(ok) {
+            if (settled) return;
+            settled = true;
+            vid.removeAttribute("src");
+            vid.load();
+            resolve(ok ? url : null);
+          }
+          vid.preload = "metadata";
+          vid.onloadedmetadata = function () { done(true); };
+          vid.onerror = function () { done(false); };
+          vid.src = encodeURI(url);
+        });
+      }
+
+      /* ======================================================================
+         1. ENLACES WHATSAPP GENERALES, REDES Y LOGO + SPLASH
+         ====================================================================== */
+      const generalWa = buildWaUrl(CONFIG.whatsapp.mensajeGeneral);
+      ["mobile-menu-wa", "mobile-bar-wa", "closing-wa-btn", "desktop-wa-float"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.href = generalWa;
+      });
+
+      const igEl = document.getElementById("social-instagram");
+      const ttEl = document.getElementById("social-tiktok");
+      if (igEl) igEl.href = CONFIG.redes.instagram;
+      if (ttEl) ttEl.href = CONFIG.redes.tiktok;
+
+      // Logo de Lilu Studio en splash, header y footer con respaldo textual
+      [
+        { imgId: "splash-logo-img", textId: "splash-logo-text" },
+        { imgId: "header-logo-img", textId: "header-logo-text" },
+        { imgId: "footer-logo-img", textId: "footer-logo-text" }
+      ].forEach(function (pair) {
+        const img = document.getElementById(pair.imgId);
+        const txt = document.getElementById(pair.textId);
+        if (!img) return;
+        loadImageWithFallback(img, CONFIG.archivos.logoLilu, function () {
+          img.hidden = true;
+          if (txt) txt.hidden = false;
+        });
+      });
+
+      // Pantalla de entrada (máximo 1s)
+      const splash = document.getElementById("splash-screen");
+      if (splash && !document.documentElement.classList.contains("no-splash")) {
+        window.setTimeout(function () {
+          splash.classList.add("is-hidden");
+          try { sessionStorage.setItem("lilu_splash_seen", "1"); } catch (e) {}
+        }, 720);
+      }
+
+      // Favicon opcional
+      if (CONFIG.opcionales.detectarFavicon) {
+        probeImage(CONFIG.archivos.faviconOpcional).then(function (okUrl) {
+          if (okUrl) {
+            const fav = document.getElementById("site-favicon");
+            if (fav) fav.href = encodeURI(okUrl);
+          }
+        });
+      }
+
+      /* ======================================================================
+         2. HEADER SCROLL, MENÚ MÓVIL Y BARRA DE PROGRESO
+         ====================================================================== */
+      const header = document.getElementById("site-header");
+      const scrollProgress = document.getElementById("scroll-progress");
+      const stepsWrapper = document.getElementById("steps-wrapper");
+      let scrollTicking = false;
+
+      function updateScrollMetrics() {
+        scrollTicking = false;
+        const y = window.scrollY || window.pageYOffset;
+        if (header) header.classList.toggle("is-scrolled", y > 24);
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        if (scrollProgress) {
+          scrollProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        }
+
+        // Progreso de línea en "Cómo trabajamos"
+        if (stepsWrapper) {
+          const rect = stepsWrapper.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const progress = Math.min(1, Math.max(0, (vh * 0.78 - rect.top) / (rect.height + vh * 0.25)));
+          stepsWrapper.style.setProperty("--step-progress", progress.toFixed(3));
+        }
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateScrollMetrics);
+        }
+      }, { passive: true });
+      updateScrollMetrics();
+
+      // Menú móvil
+      const menuOpenBtn = document.getElementById("menu-open-btn");
+      const menuCloseBtn = document.getElementById("menu-close-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !menuOpenBtn) return;
+        mobileMenu.classList.toggle("is-open", open);
+        mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+        menuOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open && menuCloseBtn) {
+          menuCloseBtn.focus();
+        } else if (!open) {
+          menuOpenBtn.focus();
+        }
+      }
+
+      if (menuOpenBtn) menuOpenBtn.addEventListener("click", function () { setMobileMenu(true); });
+      if (menuCloseBtn) menuCloseBtn.addEventListener("click", function () { setMobileMenu(false); });
+      document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+        link.addEventListener("click", function () { setMobileMenu(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("is-open")) {
+          setMobileMenu(false);
+        }
+      });
+
+      /* ======================================================================
+         3. PARTÍCULAS EN CANVAS (90 PC / 40 CELULAR) + PAUSA FUERA DE VISTA
+         ====================================================================== */
+      const canvas = document.getElementById("ambient-particles");
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let animId = null;
+        let canvasRunning = false;
+        let width = 0;
+        let height = 0;
+
+        function initParticles() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = width >= 768 ? 90 : 40;
+          const palette = ["46, 230, 214", "139, 92, 246", "255, 92, 147", "255, 255, 255"];
+          particles = [];
+          for (let i = 0; i < count; i++) {
+            const depth = 0.25 + Math.random() * 0.75;
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 1.2 + depth * 2.8,
+              vx: (Math.random() - 0.5) * 0.24 * depth,
+              vy: (-0.15 - Math.random() * 0.35) * depth,
+              alpha: 0.16 + Math.random() * 0.45 * depth,
+              color: palette[i % palette.length],
+              pulsePhase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        function tickParticles(ts) {
+          if (!canvasRunning) return;
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -12) p.y = height + 12;
+            if (p.x < -12) p.x = width + 12;
+            if (p.x > width + 12) p.x = -12;
+
+            const twinkle = 0.72 + 0.28 * Math.sin(ts * 0.0018 + p.pulsePhase);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + p.color + "," + (p.alpha * twinkle).toFixed(3) + ")";
+            ctx.fill();
+          }
+          animId = window.requestAnimationFrame(tickParticles);
+        }
+
+        function startCanvas() {
+          if (canvasRunning || document.hidden) return;
+          canvasRunning = true;
+          animId = window.requestAnimationFrame(tickParticles);
+        }
+
+        function stopCanvas() {
+          canvasRunning = false;
+          if (animId) {
+            window.cancelAnimationFrame(animId);
+            animId = null;
+          }
+        }
+
+        initParticles();
+        startCanvas();
+
+        let resizeTimer;
+        window.addEventListener("resize", function () {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(initParticles, 220);
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) stopCanvas();
+          else startCanvas();
+        });
+      }
+
+      /* ======================================================================
+         4. EFECTOS DE INTERACCIÓN: CURSOR, BOTONES MAGNÉTICOS, TILT 3D, REVEALS
+         ====================================================================== */
+      if (!reducedMotion && isDesktopPointer) {
+        // Resplandor que sigue al cursor en PC
+        const cursorGlow = document.getElementById("cursor-glow");
+        if (cursorGlow) {
+          let targetX = -500, targetY = -500, curX = -500, curY = -500, active = false;
+          document.addEventListener("pointermove", function (e) {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!active) {
+              active = true;
+              cursorGlow.style.opacity = "1";
+              curX = targetX;
+              curY = targetY;
+              (function follow() {
+                curX += (targetX - curX) * 0.14;
+                curY += (targetY - curY) * 0.14;
+                cursorGlow.style.transform = "translate3d(" + curX.toFixed(1) + "px," + curY.toFixed(1) + "px,0)";
+                if (active) window.requestAnimationFrame(follow);
+              })();
+            }
+          }, { passive: true });
+          document.addEventListener("pointerleave", function () {
+            active = false;
+            cursorGlow.style.opacity = "0";
+          });
+        }
+
+        // Botones magnéticos en PC
+        document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
+          btn.addEventListener("pointermove", function (e) {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+            btn.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+          });
+          btn.addEventListener("pointerleave", function () {
+            btn.style.transform = "";
+          });
+        });
+
+      }
+
+      // Tilt 3D reutilizable en tarjetas
+      function bindTiltCard(card) {
+        if (reducedMotion || !isDesktopPointer) return;
+        card.addEventListener("pointermove", function (e) {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform =
+            "perspective(900px) rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 7).toFixed(2) + "deg) translateY(-4px)";
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.transform = "";
+        });
+      }
+      document.querySelectorAll("[data-tilt]").forEach(bindTiltCard);
+
+      // Entradas escalonadas de secciones + contadores animados
+      document.querySelectorAll("[data-stagger]").forEach(function (group) {
+        const items = group.querySelectorAll("[data-reveal]");
+        items.forEach(function (item, idx) {
+          item.style.setProperty("--delay", Math.min(idx * 95, 380) + "ms");
+        });
+      });
+
+      function animateNumber(el, from, to, duration, formatter) {
+        if (reducedMotion) {
+          el.textContent = formatter(to);
+          return;
+        }
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = formatter(from + (to - from) * eased);
+          if (t < 1) window.requestAnimationFrame(frame);
+          else el.textContent = formatter(to);
+        }
+        window.requestAnimationFrame(frame);
+      }
+
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            entry.target.querySelectorAll("[data-count]").forEach(function (numEl) {
+              const target = Number(numEl.getAttribute("data-count")) || 0;
+              animateNumber(numEl, 0, target, 850, function (v) { return Math.round(v).toString(); });
+            });
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      /* ======================================================================
+         5. HERO: IMÁGENES REALES + VIDEO DE FONDO OPCIONAL
+         ====================================================================== */
+      const heroImages = [
+        { id: "hero-img-left", candidates: CONFIG.archivos.antesDespues.belleza.despues },
+        { id: "hero-img-right", candidates: CONFIG.archivos.antesDespues.hogar.despues },
+        { id: "hero-img-center-after", candidates: CONFIG.archivos.antesDespues.tech.despues },
+        { id: "hero-img-center-before", candidates: CONFIG.archivos.antesDespues.tech.antes }
+      ];
+      heroImages.forEach(function (item) {
+        const img = document.getElementById(item.id);
+        if (!img) return;
+        loadImageWithFallback(img, item.candidates, function (failedPath) {
+          if (item.id === "hero-img-center-before") {
+            img.style.display = "none";
+          } else {
+            replaceWithMissingPlaceholder(img, failedPath);
+          }
+        });
+      });
+
+      if (CONFIG.opcionales.detectarHeroVideo) {
+        const heroBgWrap = document.getElementById("hero-video-bg-wrap");
+        const targetVideo = window.innerWidth >= 768
+          ? CONFIG.archivos.heroVideoHorizontal
+          : CONFIG.archivos.heroVideoVertical;
+
+        probeVideo(targetVideo).then(function (okVideo) {
+          if (!okVideo || !heroBgWrap) return;
+          const v = document.createElement("video");
+          v.className = "hero-video-bg";
+          v.autoplay = !reducedMotion;
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.setAttribute("playsinline", "");
+          v.setAttribute("muted", "");
+          probeImage(CONFIG.archivos.heroPoster).then(function (okPoster) {
+            if (okPoster) v.poster = encodeURI(okPoster);
+          });
+          v.src = encodeURI(okVideo);
+          heroBgWrap.appendChild(v);
+          heroBgWrap.classList.add("is-ready");
+        });
+      }
+
+      /* ======================================================================
+         6. MARCAS (CINTA INFINITA CON LOGOS OPCIONALES O TEXTO FREDOKA)
+         ====================================================================== */
+      const brandsTrack = document.getElementById("brands-marquee-track");
+      if (brandsTrack) {
+        const brandNodes = [];
+        // Duplicamos 2 veces para bucle infinito sin saltos
+        for (let copy = 0; copy < 2; copy++) {
+          CONFIG.archivos.marcas.forEach(function (m) {
+            const pill = document.createElement("div");
+            pill.className = "brand-pill";
+            const label = document.createElement("span");
+            label.className = "brand-pill-name";
+            label.textContent = m.nombre;
+            pill.appendChild(label);
+            brandsTrack.appendChild(pill);
+            brandNodes.push({ pill: pill, label: label, marca: m });
+          });
+        }
+
+        if (CONFIG.opcionales.detectarLogosMarcas) {
+          CONFIG.archivos.marcas.forEach(function (m) {
+            probeImage(m.logo).then(function (okUrl) {
+              if (!okUrl) return;
+              brandNodes.forEach(function (entry) {
+                if (entry.marca.nombre !== m.nombre) return;
+                entry.label.hidden = true;
+                const img = document.createElement("img");
+                img.src = encodeURI(okUrl);
+                img.alt = m.nombre;
+                img.loading = "lazy";
+                entry.pill.appendChild(img);
+              });
+            });
+          });
+        }
+      }
+
+      /* ======================================================================
+         7. ANTES Y DESPUÉS (SLIDER TÁCTIL + AUTO-DEMO + GALERÍA OPCIONAL)
+         ====================================================================== */
+      const baStage = document.getElementById("ba-stage");
+      const baRange = document.getElementById("ba-range");
+      const baBeforeImg = document.getElementById("ba-before-img");
+      const baAfterImg = document.getElementById("ba-after-img");
+      const baTabs = document.getElementById("ba-tabs");
+      let baUserInteracted = false;
+
+      function setBaPosition(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        if (baStage) baStage.style.setProperty("--pos", clamped + "%");
+        if (baRange && Number(baRange.value) !== Math.round(clamped)) {
+          baRange.value = Math.round(clamped);
+        }
+      }
+
+      function clearMissingInStage() {
+        if (!baStage) return;
+        baStage.querySelectorAll(".missing-asset-box").forEach(function (b) { b.remove(); });
+        if (baBeforeImg) baBeforeImg.style.display = "block";
+        if (baAfterImg) baAfterImg.style.display = "block";
+      }
+
+      function selectBaCategory(key) {
+        const pair = CONFIG.archivos.antesDespues[key];
+        if (!pair || !baStage || !baBeforeImg || !baAfterImg) return;
+        baStage.classList.add("is-switching");
+        window.setTimeout(function () {
+          clearMissingInStage();
+          baBeforeImg.alt = "Foto original de " + pair.nombre;
+          baAfterImg.alt = "Foto de estudio de " + pair.nombre;
+          loadImageWithFallback(baBeforeImg, pair.antes, function (p) {
+            replaceWithMissingPlaceholder(baBeforeImg, p);
+          });
+          loadImageWithFallback(baAfterImg, pair.despues, function (p) {
+            replaceWithMissingPlaceholder(baAfterImg, p);
+          });
+          baStage.classList.remove("is-switching");
+        }, 140);
+      }
+
+      if (baTabs) {
+        baTabs.querySelectorAll("[data-ba-key]").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            baTabs.querySelectorAll("[data-ba-key]").forEach(function (t) {
+              t.setAttribute("aria-selected", t === tab ? "true" : "false");
+            });
+            selectBaCategory(tab.getAttribute("data-ba-key"));
+          });
+        });
+      }
+
+      if (baRange) {
+        baRange.addEventListener("input", function () {
+          baUserInteracted = true;
+          setBaPosition(Number(baRange.value));
+        });
+        baRange.addEventListener("pointerdown", function () {
+          baUserInteracted = true;
+        });
+      }
+
+      // Demo automática una sola vez al entrar en pantalla
+      if (baStage && "IntersectionObserver" in window && !reducedMotion) {
+        const baObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            obs.unobserve(entry.target);
+            if (baUserInteracted) return;
+
+            const start = performance.now();
+            const dur = 1900;
+            function demoStep(now) {
+              if (baUserInteracted) return;
+              const t = Math.min(1, (now - start) / dur);
+              let pos = 50;
+              if (t < 0.35) pos = 50 - (t / 0.35) * 28;
+              else if (t < 0.72) pos = 22 + ((t - 0.35) / 0.37) * 56;
+              else pos = 78 - ((t - 0.72) / 0.28) * 28;
+              setBaPosition(pos);
+              if (t < 1) window.requestAnimationFrame(demoStep);
+              else setBaPosition(50);
+            }
+            window.requestAnimationFrame(demoStep);
+          });
+        }, { threshold: 0.4 });
+        baObserver.observe(baStage);
+      }
+
+      // Carga inicial del primer comparador con fallback real
+      loadImageWithFallback(baBeforeImg, CONFIG.archivos.antesDespues.tech.antes, function (p) {
+        replaceWithMissingPlaceholder(baBeforeImg, p);
+      });
+      loadImageWithFallback(baAfterImg, CONFIG.archivos.antesDespues.tech.despues, function (p) {
+        replaceWithMissingPlaceholder(baAfterImg, p);
+      });
+
+      // Galería opcional (galeria-01.jpg .. galeria-12.jpg) + Lightbox
+      const galleryWrap = document.getElementById("optional-gallery-wrap");
+      const galleryMosaic = document.getElementById("gallery-mosaic");
+      const lightbox = document.getElementById("gallery-lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      if (CONFIG.opcionales.detectarGaleria && galleryWrap && galleryMosaic) {
+        (async function detectGallery() {
+          const pat = CONFIG.archivos.galeriaPatron;
+          for (let i = 1; i <= pat.max; i++) {
+            const num = i < 10 ? "0" + i : String(i);
+            const url = pat.carpeta + pat.prefijo + num + pat.extension;
+            const found = await probeImage(url);
+            if (!found) {
+              if (i === 1) break; // Si no existe ni la 01, detenemos sin más intentos
+              continue;
+            }
+            galleryWrap.classList.add("has-items");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "gallery-item";
+            btn.setAttribute("aria-label", "Ampliar fotografía " + i);
+            const img = document.createElement("img");
+            img.src = encodeURI(found);
+            img.alt = "Fotografía de producto Lilu Studio " + i;
+            img.loading = "lazy";
+            btn.appendChild(img);
+            btn.addEventListener("click", function () {
+              if (!lightbox || !lightboxImg) return;
+              lightboxImg.src = encodeURI(found);
+              lightbox.classList.add("is-open");
+            });
+            galleryMosaic.appendChild(btn);
+          }
+        })();
+      }
+
+      if (lightbox && lightboxClose) {
+        lightboxClose.addEventListener("click", function () { lightbox.classList.remove("is-open"); });
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) lightbox.classList.remove("is-open");
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") lightbox.classList.remove("is-open");
+        });
+      }
+
+      /* ======================================================================
+         8. VIDEOS REALES (REPRODUCCIÓN DE A UNO + AUDIO AL TOCAR + ECUALIZADOR)
+         ====================================================================== */
+      const videosGrid = document.getElementById("videos-grid");
+      const videoEntries = [];
+      let activeSoundId = null;
+      let currentMutedId = null;
+
+      function createSpeakerSvg(unmuted) {
+        if (unmuted) {
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+        }
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+      }
+
+      function updateVideoSoundUI(entry, isUnmuted) {
+        entry.card.classList.toggle("is-unmuted", isUnmuted);
+        entry.soundIcon.innerHTML = createSpeakerSvg(isUnmuted);
+        entry.soundLabel.textContent = isUnmuted ? "Sonando" : "Toca para oír";
+      }
+
+      function pauseAllVideosExcept(keepId) {
+        videoEntries.forEach(function (entry) {
+          if (entry.id === keepId || entry.warming) return;
+          entry.video.muted = true;
+          entry.video.pause();
+          updateVideoSoundUI(entry, false);
+        });
+      }
+
+      function loadVideoWithFallback(videoEl, candidates, onAllFailed) {
+        let idx = 0;
+        const list = Array.isArray(candidates) ? candidates : [candidates];
+        videoEl.onerror = function () {
+          idx += 1;
+          if (idx < list.length) {
+            videoEl.src = encodeURI(list[idx]) + "#t=0.5";
+            videoEl.load();
+          } else {
+            videoEl.onerror = null;
+            if (onAllFailed) onAllFailed(list[list.length - 1]);
+          }
+        };
+        videoEl.src = encodeURI(list[0]) + "#t=0.5";
+      }
+
+      function buildVideoCard(item) {
+        const card = document.createElement("article");
+        card.className = "glass video-card";
+        card.setAttribute("data-tilt", "");
+
+        const frame = document.createElement("div");
+        frame.className = "video-frame";
+        frame.setAttribute("role", "button");
+        frame.setAttribute("tabindex", "0");
+        frame.setAttribute("aria-label", "Reproducir video de " + item.marca + " con sonido");
+
+        const video = document.createElement("video");
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("muted", "");
+        video.preload = "metadata";
+
+        const scrim = document.createElement("div");
+        scrim.className = "video-scrim";
+
+        const pill = document.createElement("div");
+        pill.className = "video-sound-pill";
+        const soundIcon = document.createElement("span");
+        soundIcon.style.display = "inline-flex";
+        soundIcon.innerHTML = createSpeakerSvg(false);
+        const eq = document.createElement("span");
+        eq.className = "eq-bars";
+        eq.innerHTML = "<span></span><span></span><span></span><span></span>";
+        const soundLabel = document.createElement("span");
+        soundLabel.textContent = "Toca para oír";
+        pill.appendChild(soundIcon);
+        pill.appendChild(eq);
+        pill.appendChild(soundLabel);
+
+        const meta = document.createElement("div");
+        meta.className = "video-meta";
+        meta.innerHTML =
+          '<h3 class="video-client">' + escapeHtml(item.marca) + '</h3>' +
+          '<p class="video-caption">' + escapeHtml(item.descripcion) + '</p>';
+
+        frame.appendChild(video);
+        frame.appendChild(scrim);
+        frame.appendChild(pill);
+        frame.appendChild(meta);
+        card.appendChild(frame);
+
+        const entry = {
+          id: item.id,
+          card: card,
+          frame: frame,
+          video: video,
+          soundIcon: soundIcon,
+          soundLabel: soundLabel,
+          failed: false
+        };
+
+        loadVideoWithFallback(video, item.fuentes, function (failedPath) {
+          entry.failed = true;
+          video.style.display = "none";
+          pill.style.display = "none";
+          frame.appendChild(createMissingBox(failedPath));
+        });
+
+        function toggleVideoAudio() {
+          if (entry.failed) return;
+          entry.warming = false;
+          const currentlyUnmuted = activeSoundId === entry.id && !video.muted && !video.paused;
+          if (currentlyUnmuted) {
+            video.muted = true;
+            activeSoundId = null;
+            updateVideoSoundUI(entry, false);
+          } else {
+            activeSoundId = entry.id;
+            currentMutedId = null;
+            pauseAllVideosExcept(entry.id);
+            video.muted = false;
+            const p = video.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+            updateVideoSoundUI(entry, true);
+          }
+        }
+
+        frame.addEventListener("click", toggleVideoAudio);
+        frame.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleVideoAudio();
+          }
+        });
+
+        bindTiltCard(card);
+        return entry;
+      }
+
+      if (videosGrid) {
+        CONFIG.archivos.videosClientes.forEach(function (vItem) {
+          const entry = buildVideoCard(vItem);
+          videoEntries.push(entry);
+          videosGrid.appendChild(entry.card);
+        });
+
+        // Solo se reproduce el video visible (en silencio y bucle) salvo que otro tenga audio activo
+        function pickVisibleMutedVideo() {
+          if (activeSoundId) return;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          let bestEntry = null;
+          let bestScore = 0;
+
+          videoEntries.forEach(function (entry) {
+            if (entry.failed) return;
+            const r = entry.card.getBoundingClientRect();
+            const visW = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0));
+            const visH = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+            const areaRatio = (visW * visH) / Math.max(1, r.width * r.height);
+            if (areaRatio > 0.45 && areaRatio > bestScore) {
+              bestScore = areaRatio;
+              bestEntry = entry;
+            }
+          });
+
+          if (bestEntry) {
+            currentMutedId = bestEntry.id;
+            pauseAllVideosExcept(bestEntry.id);
+            bestEntry.video.muted = true;
+            const p = bestEntry.video.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          } else {
+            currentMutedId = null;
+            pauseAllVideosExcept(null);
+          }
+        }
+
+        // Precarga del primer fotograma real al acercarse a la sección de videos
+        const videosSection = document.getElementById("videos");
+        if ("IntersectionObserver" in window && videosSection) {
+          const warmObs = new IntersectionObserver(function (entries, obs) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            obs.disconnect();
+            videoEntries.forEach(function (entry) {
+              if (entry.failed || entry.video.readyState >= 2) return;
+              entry.video.preload = "auto";
+              entry.warming = true;
+              const finishWarm = function () {
+                entry.video.removeEventListener("loadeddata", finishWarm);
+                entry.warming = false;
+                if (activeSoundId !== entry.id && entry.id !== currentMutedId) {
+                  entry.video.pause();
+                  try { entry.video.currentTime = 0.5; } catch (e) {}
+                }
+              };
+              entry.video.addEventListener("loadeddata", finishWarm);
+              const p = entry.video.play();
+              if (p && typeof p.catch === "function") p.catch(function () { entry.warming = false; });
+            });
+          }, { rootMargin: "500px 0px" });
+          warmObs.observe(videosSection);
+        }
+
+        if ("IntersectionObserver" in window) {
+          const videoObserver = new IntersectionObserver(function (entries) {
+            if (activeSoundId) {
+              entries.forEach(function (e) {
+                const activeEntry = videoEntries.find(function (x) { return x.id === activeSoundId; });
+                if (activeEntry && e.target === activeEntry.card && e.intersectionRatio < 0.2) {
+                  activeEntry.video.muted = true;
+                  activeEntry.video.pause();
+                  updateVideoSoundUI(activeEntry, false);
+                  activeSoundId = null;
+                }
+              });
+              return;
+            }
+            pickVisibleMutedVideo();
+          }, { threshold: [0, 0.25, 0.5, 0.75] });
+
+          videoEntries.forEach(function (entry) { videoObserver.observe(entry.card); });
+
+          let swipeTimer;
+          videosGrid.addEventListener("scroll", function () {
+            window.clearTimeout(swipeTimer);
+            swipeTimer = window.setTimeout(pickVisibleMutedVideo, 140);
+          }, { passive: true });
+        }
+      }
+
+      // Testimonio opcional
+      if (CONFIG.opcionales.detectarTestimonio) {
+        const tWrap = document.getElementById("testimonio-wrap");
+        probeVideo(CONFIG.archivos.testimonioOpcional).then(function (okUrl) {
+          if (!okUrl || !tWrap) return;
+          const tEntry = buildVideoCard({
+            id: "testimonio-1",
+            marca: "Testimonio real",
+            descripcion: "Cliente de Lilu Studio",
+            fuentes: [okUrl]
+          });
+          videoEntries.push(tEntry);
+          tWrap.appendChild(tEntry.card);
+          tWrap.classList.add("has-video");
+        });
+      }
+
+      /* ======================================================================
+         9. PRECIOS Y PLANES (4 PESTAÑAS X 3 TARJETAS + WHATSAPP DINÁMICO)
+         ====================================================================== */
+      const pricingTabs = document.getElementById("pricing-tabs");
+      const pricingDesc = document.getElementById("pricing-service-desc");
+      const plansGrid = document.getElementById("plans-grid");
+
+      function renderPricingService(serviceId) {
+        const srv = CONFIG.servicios.find(function (s) { return s.id === serviceId; }) || CONFIG.servicios[0];
+        if (!srv || !plansGrid || !pricingDesc) return;
+
+        pricingDesc.textContent = srv.descripcion;
+        plansGrid.innerHTML = "";
+
+        srv.planes.forEach(function (plan) {
+          const msg =
+            "Hola Lilu Studio, quiero elegir el plan " + plan.nombre +
+            " de " + srv.tab + " (" + plan.volumen + " - " + plan.precio + "). ¿Cómo empezamos?";
+          const waHref = buildWaUrl(msg);
+
+          const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+          const listHtml = plan.beneficios.map(function (b) {
+            return "<li>" + checkSvg + "<span>" + escapeHtml(b) + "</span></li>";
+          }).join("");
+
+          const innerHtml =
+            '<div>' +
+              (plan.destacado ? '<span class="plan-badge">★ ' + escapeHtml(plan.etiqueta || "Más elegido") + '</span>' : '') +
+              '<h3 class="plan-name">' + escapeHtml(plan.nombre) + '</h3>' +
+              '<div class="plan-volume">' + escapeHtml(plan.volumen) + '</div>' +
+              '<div class="plan-price">' + escapeHtml(plan.precio) + '</div>' +
+              '<div class="plan-unit">' + escapeHtml(plan.subprecio) + '</div>' +
+              '<ul class="plan-features">' + listHtml + '</ul>' +
+            '</div>' +
+            '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="btn-pill ' + (plan.destacado ? 'btn-primary btn-sheen' : 'btn-glass') + ' plan-cta">Elegir este plan</a>';
+
+          if (plan.destacado) {
+            const wrap = document.createElement("div");
+            wrap.className = "plan-featured-wrap";
+            const inner = document.createElement("article");
+            inner.className = "plan-featured-inner";
+            inner.innerHTML = innerHtml;
+            wrap.appendChild(inner);
+            plansGrid.appendChild(wrap);
+          } else {
+            const card = document.createElement("article");
+            card.className = "glass plan-card";
+            card.innerHTML = innerHtml;
+            bindTiltCard(card);
+            plansGrid.appendChild(card);
+          }
+        });
+      }
+
+      if (pricingTabs) {
+        CONFIG.servicios.forEach(function (srv, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-tab";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+          btn.textContent = srv.tab;
+          btn.addEventListener("click", function () {
+            pricingTabs.querySelectorAll(".pill-tab").forEach(function (t) {
+              t.setAttribute("aria-selected", t === btn ? "true" : "false");
+            });
+            btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+            renderPricingService(srv.id);
+          });
+          pricingTabs.appendChild(btn);
+        });
+        renderPricingService(CONFIG.servicios[0].id);
+      }
+
+      /* ======================================================================
+         10. COTIZADOR EN VIVO + BARRA MÓVIL SIN SOLAPAMIENTO
+         ====================================================================== */
+      const quoteState = {
+        videos: CONFIG.cotizador.videosInicial,
+        fotos: CONFIG.cotizador.fotosInicial,
+        redesNombre: "Ninguno",
+        redesPrecio: 0,
+        bot: false,
+        displayedTotal: 0
+      };
+
+      const elVRange = document.getElementById("q-videos-range");
+      const elVQty = document.getElementById("q-videos-qty");
+      const elVTier = document.getElementById("q-videos-tier");
+      const elVMinus = document.getElementById("q-videos-minus");
+      const elVPlus = document.getElementById("q-videos-plus");
+
+      const elFRange = document.getElementById("q-fotos-range");
+      const elFQty = document.getElementById("q-fotos-qty");
+      const elFTier = document.getElementById("q-fotos-tier");
+      const elFMinus = document.getElementById("q-fotos-minus");
+      const elFPlus = document.getElementById("q-fotos-plus");
+
+      const elRedesGroup = document.getElementById("q-redes-group");
+      const elBotToggle = document.getElementById("q-bot-toggle");
+      const elBreakdown = document.getElementById("q-breakdown");
+      const elTotalDisplay = document.getElementById("q-total-display");
+      const elMobileTotal = document.getElementById("q-mobile-total");
+      const elQuoteWa = document.getElementById("q-wa-btn");
+      const elMobileQuoteWa = document.getElementById("q-mobile-wa-btn");
+
+      function updateSliderTrack(slider, max) {
+        if (!slider) return;
+        const pct = max > 0 ? (Number(slider.value) / max) * 100 : 0;
+        slider.style.setProperty("--pct", pct.toFixed(1) + "%");
+      }
+
+      let totalAnimHandle = null;
+      function animateQuoteTotal(targetTotal) {
+        const startVal = quoteState.displayedTotal;
+        if (reducedMotion || startVal === targetTotal) {
+          quoteState.displayedTotal = targetTotal;
+          const formatted = formatCOP(targetTotal);
+          if (elTotalDisplay) elTotalDisplay.textContent = formatted;
+          if (elMobileTotal) elMobileTotal.textContent = formatted;
+          return;
+        }
+        if (totalAnimHandle) window.cancelAnimationFrame(totalAnimHandle);
+        const startTime = performance.now();
+        const duration = 260;
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = startVal + (targetTotal - startVal) * eased;
+          quoteState.displayedTotal = current;
+          const text = formatCOP(current);
+          if (elTotalDisplay) elTotalDisplay.textContent = text;
+          if (elMobileTotal) elMobileTotal.textContent = text;
+          if (t < 1) {
+            totalAnimHandle = window.requestAnimationFrame(tick);
+          } else {
+            quoteState.displayedTotal = targetTotal;
+            const finalText = formatCOP(targetTotal);
+            if (elTotalDisplay) elTotalDisplay.textContent = finalText;
+            if (elMobileTotal) elMobileTotal.textContent = finalText;
+          }
+        }
+        totalAnimHandle = window.requestAnimationFrame(tick);
+      }
+
+      function updateCotizador() {
+        const vUnit = CONFIG.cotizador.tarifaVideo(quoteState.videos);
+        const fUnit = CONFIG.cotizador.tarifaFoto(quoteState.fotos);
+        const vSub = quoteState.videos * vUnit;
+        const fSub = quoteState.fotos * fUnit;
+        const rSub = quoteState.redesPrecio;
+        const bSub = quoteState.bot ? CONFIG.cotizador.botPrecio : 0;
+        const total = vSub + fSub + rSub + bSub;
+
+        if (elVRange) {
+          elVRange.value = quoteState.videos;
+          updateSliderTrack(elVRange, CONFIG.cotizador.videosMax);
+        }
+        if (elVQty) elVQty.textContent = quoteState.videos;
+        if (elVTier) {
+          if (quoteState.videos === 0) elVTier.textContent = "Sin videos";
+          else if (quoteState.videos <= 10) elVTier.textContent = "$180.000 c/u";
+          else if (quoteState.videos <= 20) elVTier.textContent = "$125.000 c/u (ahorras)";
+          else elVTier.textContent = "$107.000 c/u (mejor tarifa)";
+        }
+
+        if (elFRange) {
+          elFRange.value = quoteState.fotos;
+          updateSliderTrack(elFRange, CONFIG.cotizador.fotosMax);
+        }
+        if (elFQty) elFQty.textContent = quoteState.fotos;
+        if (elFTier) {
+          if (quoteState.fotos === 0) elFTier.textContent = "Sin fotos";
+          else if (quoteState.fotos <= 10) elFTier.textContent = "$25.000 c/u";
+          else if (quoteState.fotos <= 20) elFTier.textContent = "$21.000 c/u (ahorras)";
+          else elFTier.textContent = "$19.500 c/u (mejor tarifa)";
+        }
+
+        const items = [];
+        if (quoteState.videos > 0) {
+          items.push({
+            label: quoteState.videos + " videos (" + formatCOP(vUnit) + " c/u)",
+            value: formatCOP(vSub)
+          });
+        }
+        if (quoteState.fotos > 0) {
+          items.push({
+            label: quoteState.fotos + " fotos de producto (" + formatCOP(fUnit) + " c/u)",
+            value: formatCOP(fSub)
+          });
+        }
+        if (rSub > 0) {
+          items.push({
+            label: "Manejo de redes (" + quoteState.redesNombre + "/mes)",
+            value: formatCOP(rSub)
+          });
+        }
+        if (bSub > 0) {
+          items.push({
+            label: "Bot de ventas en WhatsApp",
+            value: formatCOP(bSub)
+          });
+        }
+
+        if (elBreakdown) {
+          if (items.length === 0) {
+            elBreakdown.innerHTML =
+              '<div class="quote-line"><span>Aún no has elegido piezas. Selecciona arriba o pídenos asesoría.</span></div>';
+          } else {
+            elBreakdown.innerHTML = items.map(function (it) {
+              return '<div class="quote-line"><span>' + escapeHtml(it.label) + '</span><strong>' + escapeHtml(it.value) + '</strong></div>';
+            }).join("");
+          }
+        }
+
+        animateQuoteTotal(total);
+
+        let waText = "";
+        if (items.length === 0) {
+          waText = "Hola Lilu Studio, necesito ayuda para armar un paquete a la medida para mi negocio. ¿Me asesoran por favor?";
+        } else {
+          const lines = items.map(function (it) { return "• " + it.label + ": " + it.value; }).join("\n");
+          waText =
+            "Hola Lilu Studio, armé este paquete en la página:\n" +
+            lines +
+            "\nTotal estimado: " + formatCOP(total) + " COP.\n¿Cómo empezamos?";
+        }
+
+        const waHref = buildWaUrl(waText);
+        if (elQuoteWa) elQuoteWa.href = waHref;
+        if (elMobileQuoteWa) elMobileQuoteWa.href = waHref;
+      }
+
+      if (elVRange) elVRange.addEventListener("input", function () { quoteState.videos = Number(elVRange.value); updateCotizador(); });
+      if (elVMinus) elVMinus.addEventListener("click", function () { quoteState.videos = Math.max(0, quoteState.videos - 1); updateCotizador(); });
+      if (elVPlus) elVPlus.addEventListener("click", function () { quoteState.videos = Math.min(CONFIG.cotizador.videosMax, quoteState.videos + 1); updateCotizador(); });
+
+      if (elFRange) elFRange.addEventListener("input", function () { quoteState.fotos = Number(elFRange.value); updateCotizador(); });
+      if (elFMinus) elFMinus.addEventListener("click", function () { quoteState.fotos = Math.max(0, quoteState.fotos - 1); updateCotizador(); });
+      if (elFPlus) elFPlus.addEventListener("click", function () { quoteState.fotos = Math.min(CONFIG.cotizador.fotosMax, quoteState.fotos + 1); updateCotizador(); });
+
+      if (elRedesGroup) {
+        elRedesGroup.querySelectorAll("[data-redes-plan]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            elRedesGroup.querySelectorAll("[data-redes-plan]").forEach(function (b) {
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-checked", active ? "true" : "false");
+            });
+            quoteState.redesNombre = btn.getAttribute("data-redes-plan");
+            quoteState.redesPrecio = Number(btn.getAttribute("data-redes-price")) || 0;
+            updateCotizador();
+          });
+        });
+      }
+
+      if (elBotToggle) {
+        elBotToggle.addEventListener("click", function () {
+          quoteState.bot = !quoteState.bot;
+          elBotToggle.classList.toggle("is-active", quoteState.bot);
+          elBotToggle.setAttribute("aria-checked", quoteState.bot ? "true" : "false");
+          updateCotizador();
+        });
+      }
+
+      quoteState.displayedTotal = 10 * 180000 + 10 * 25000;
+      updateCotizador();
+
+      // Visibilidad exclusiva de barras fijas en celular: en el cotizador solo se ve la del cotizador
+      const cotizadorSection = document.getElementById("cotizador");
+      const mobileFixedBar = document.getElementById("mobile-fixed-bar");
+      const cotizadorMobileBar = document.getElementById("cotizador-mobile-bar");
+
+      if (cotizadorSection && mobileFixedBar && cotizadorMobileBar && "IntersectionObserver" in window) {
+        const barObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const inQuote = entry.isIntersecting;
+            mobileFixedBar.classList.toggle("is-hidden", inQuote);
+            cotizadorMobileBar.classList.toggle("is-visible", inQuote);
+          });
+        }, { threshold: 0.15 });
+        barObserver.observe(cotizadorSection);
+      }
+
+      /* ======================================================================
+         11. PREGUNTAS FRECUENTES (ACORDEÓN SUAVE)
+         ====================================================================== */
+      const faqList = document.getElementById("faq-list");
+      if (faqList) {
+        CONFIG.preguntas.forEach(function (item, idx) {
+          const panelId = "faq-panel-" + idx;
+          const card = document.createElement("article");
+          card.className = "glass faq-item";
+          card.innerHTML =
+            '<button type="button" class="faq-trigger" aria-expanded="false" aria-controls="' + panelId + '">' +
+              '<span>' + escapeHtml(item.q) + '</span>' +
+              '<span class="faq-plus" aria-hidden="true">+</span>' +
+            '</button>' +
+            '<div class="faq-panel" id="' + panelId + '">' +
+              '<div class="faq-panel-inner">' +
+                '<p class="faq-answer">' + escapeHtml(item.a) + '</p>' +
+              '</div>' +
+            '</div>';
+
+          const trigger = card.querySelector(".faq-trigger");
+          trigger.addEventListener("click", function () {
+            const opening = !card.classList.contains("is-open");
+            faqList.querySelectorAll(".faq-item").forEach(function (other) {
+              other.classList.remove("is-open");
+              const t = other.querySelector(".faq-trigger");
+              if (t) t.setAttribute("aria-expanded", "false");
+            });
+            if (opening) {
+              card.classList.add("is-open");
+              trigger.setAttribute("aria-expanded", "true");
+            }
+          });
+          faqList.appendChild(card);
+        });
+      }
+
+      /* Carrusel infinito: avance suave, swipe táctil y sin controles visibles */
+      const heroStage = document.getElementById("hero-visual-stage");
+      if (heroStage) {
+        const heroTrack = heroStage.querySelector(".hero-fan-track");
+        const originalSlides = Array.from(heroTrack.querySelectorAll(".hero-card"));
+        const slideCount = originalSlides.length;
+        let activeSlide = 1;
+        let heroTimer;
+
+        const previousClone = originalSlides[slideCount - 1].cloneNode(true);
+        const nextClone = originalSlides[0].cloneNode(true);
+        previousClone.classList.remove("is-active");
+        nextClone.classList.remove("is-active");
+        previousClone.setAttribute("aria-hidden", "true");
+        nextClone.setAttribute("aria-hidden", "true");
+        heroTrack.insertBefore(previousClone, originalSlides[0]);
+        heroTrack.appendChild(nextClone);
+        const slides = Array.from(heroTrack.querySelectorAll(".hero-card"));
+
+        function moveHeroTrack(index, animate) {
+          const gap = parseFloat(window.getComputedStyle(heroTrack).gap) || 0;
+          const step = slides[0].getBoundingClientRect().width + gap;
+          heroTrack.style.transition = animate ? "" : "none";
+          heroTrack.style.transform = "translate3d(-" + (index * step) + "px, 0, 0)";
+          slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+          if (!animate) {
+            void heroTrack.offsetWidth;
+            heroTrack.style.transition = "";
+          }
+        }
+
+        function showHeroSlide(index, animate) {
+          if (index < 0) index = slideCount;
+          if (index > slideCount + 1) index = 1;
+          activeSlide = index;
+          moveHeroTrack(activeSlide, animate !== false);
+        }
+
+        heroTrack.addEventListener("transitionend", function (event) {
+          if (event.target !== heroTrack || event.propertyName !== "transform") return;
+          if (activeSlide === 0) showHeroSlide(slideCount, false);
+          else if (activeSlide === slideCount + 1) showHeroSlide(1, false);
+        });
+
+        function startHeroTimer() {
+          window.clearInterval(heroTimer);
+          if (!reducedMotion) heroTimer = window.setInterval(() => showHeroSlide(activeSlide + 1), 5000);
+        }
+        function stopHeroTimer() { window.clearInterval(heroTimer); }
+        heroStage.addEventListener("mouseenter", stopHeroTimer);
+        heroStage.addEventListener("mouseleave", startHeroTimer);
+        heroStage.addEventListener("focusin", stopHeroTimer);
+        heroStage.addEventListener("focusout", startHeroTimer);
+
+        let heroTouchStartX = null;
+        heroStage.addEventListener("pointerdown", (event) => { heroTouchStartX = event.clientX; }, { passive: true });
+        heroStage.addEventListener("pointerup", (event) => {
+          if (heroTouchStartX === null) return;
+          const swipeDistance = event.clientX - heroTouchStartX;
+          heroTouchStartX = null;
+          if (Math.abs(swipeDistance) < 42) return;
+          showHeroSlide(activeSlide + (swipeDistance < 0 ? 1 : -1));
+          startHeroTimer();
+        }, { passive: true });
+        heroStage.addEventListener("pointercancel", () => { heroTouchStartX = null; }, { passive: true });
+        heroStage.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          showHeroSlide(activeSlide + (event.key === "ArrowRight" ? 1 : -1));
+          startHeroTimer();
+        });
+        window.addEventListener("resize", () => showHeroSlide(activeSlide, false), { passive: true });
+        showHeroSlide(activeSlide, false);
+        startHeroTimer();
+      }
+    })();
+  </script>
+</body>
+</html>
