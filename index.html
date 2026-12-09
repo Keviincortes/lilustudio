@@ -2053,6 +2053,87 @@
       align-items: start;
     }
 
+    .quote-package-flow {
+      position: relative;
+      margin: 0 0 28px;
+      padding: clamp(18px, 3vw, 28px);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(22,29,53,.94), rgba(10,13,27,.92));
+      box-shadow: 0 20px 46px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .quote-package-flow::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: -190px;
+      right: -90px;
+      border-radius: 50%;
+      background: rgba(46,230,214,.18);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .quote-flow-head, .quote-flow-footer, .quote-flow-progress, .quote-package-tabs, .quote-package-cards, .quote-selected-list { position: relative; z-index: 1; }
+    .quote-flow-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .quote-flow-step {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(46,230,214,.5);
+      border-radius: 15px;
+      background: linear-gradient(140deg,rgba(46,230,214,.2),rgba(139,92,246,.18));
+      color: var(--turq);
+      font-family: var(--font-display);
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(46,230,214,.12);
+    }
+    .quote-flow-kicker { margin: 0 0 2px; color: var(--turq); font-size: 11px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    .quote-flow-title { color: var(--text); font: 700 clamp(19px,3vw,24px)/1.15 var(--font-display); }
+    .quote-flow-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .quote-flow-progress { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: rgba(255,255,255,.48); font-size: 11px; font-weight: 800; }
+    .quote-flow-progress span { display: inline-flex; align-items: center; gap: 6px; }
+    .quote-flow-progress .is-current { color: var(--text); }
+    .quote-flow-progress b { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; font-size: 10px; }
+    .quote-flow-progress .is-current b { color: #071019; border-color: transparent; background: var(--turq); box-shadow: 0 0 12px rgba(46,230,214,.34); }
+    .quote-flow-progress i { width: 20px; height: 1px; background: rgba(255,255,255,.18); }
+    .quote-package-tabs { display: flex; gap: 8px; margin: 0 -2px 14px; padding: 2px 2px 7px; overflow-x: auto; scrollbar-width: none; }
+    .quote-package-tabs::-webkit-scrollbar { display: none; }
+    .quote-package-tab { flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+    .quote-package-tab:hover { transform: translateY(-1px); color: var(--text); }
+    .quote-package-tab[aria-selected="true"] { color: #061018; border-color: transparent; background: linear-gradient(110deg,var(--turq),#8277f7); box-shadow: 0 7px 20px rgba(46,230,214,.18); }
+    .quote-package-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .quote-package-option { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.045); transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease; animation: quoteCardIn .38s var(--ease-out-expo) both; }
+    .quote-package-option:nth-child(2) { animation-delay: 55ms; }
+    .quote-package-option:nth-child(3) { animation-delay: 110ms; }
+    .quote-package-option:hover { transform: translateY(-3px); border-color: rgba(46,230,214,.42); background: rgba(46,230,214,.065); }
+    .quote-package-option.is-selected { border-color: var(--turq); background: linear-gradient(150deg,rgba(46,230,214,.13),rgba(139,92,246,.1)); box-shadow: 0 0 0 1px rgba(46,230,214,.18), 0 10px 26px rgba(0,0,0,.22); }
+    .quote-package-tag { min-height: 17px; margin-bottom: 6px; color: var(--turq); font-size: 9px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .quote-package-name { margin: 0; color: var(--text); font: 700 17px/1.1 var(--font-display); }
+    .quote-package-volume { margin: 5px 0 10px; color: var(--muted); font-size: 11px; }
+    .quote-package-price { color: var(--text); font-family: var(--font-display); font-size: clamp(16px,2.1vw,21px); font-weight: 700; line-height: 1.1; }
+    .quote-package-unit { min-height: 17px; margin-top: 3px; color: rgba(183,188,211,.82); font-size: 10px; }
+    .quote-package-benefit { min-height: 33px; margin: 10px 0 13px; color: #dce0f2; font-size: 11px; line-height: 1.45; }
+    .quote-package-pick { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 36px; margin-top: auto; padding: 0 9px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.06); color: #fff; font-size: 11px; font-weight: 900; transition: background .2s ease, border-color .2s ease; }
+    .quote-package-pick:hover { border-color: rgba(46,230,214,.45); background: rgba(46,230,214,.12); }
+    .quote-package-option.is-selected .quote-package-pick { border-color: transparent; background: linear-gradient(110deg,var(--turq),#8277f7); color: #071019; }
+    .quote-selected-list { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 25px; margin-top: 14px; }
+    .quote-selected-label { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .quote-selected-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 25px; padding: 0 9px; border: 1px solid rgba(46,230,214,.25); border-radius: 999px; background: rgba(46,230,214,.09); color: var(--turq); font-size: 10px; font-weight: 900; }
+    .quote-selected-chip button { color: #fff; font-size: 14px; line-height: 1; }
+    .quote-selected-empty { color: rgba(183,188,211,.68); font-size: 11px; }
+    .quote-flow-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.09); }
+    .quote-flow-footer p { margin: 0; color: var(--muted); font-size: 11px; }
+    .quote-flow-next { min-height: 40px; padding: 0 15px; border: 0; border-radius: 999px; background: linear-gradient(110deg,var(--turq),#8277f7); color: #071019; font-size: 12px; font-weight: 900; box-shadow: 0 9px 22px rgba(46,230,214,.18); transition: transform .2s ease, box-shadow .2s ease; }
+    .quote-flow-next:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(46,230,214,.28); }
+    .quote-customizer-heading { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+    .quote-customizer-heading .quote-flow-step { flex-basis: 38px; width: 38px; height: 38px; border-radius: 13px; }
+    #quote-customizer { scroll-margin-top: calc(var(--header-h) + 16px); }
+    @keyframes quoteCardIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
     .quote-controls {
       display: flex;
       flex-direction: column;
@@ -3130,6 +3211,24 @@
       .hero-carousel-nav { margin-top: 14px; }
     }
     @media (max-width: 767px) {
+      .hero-carousel-nav { display: none !important; }
+      .quote-package-flow { margin-bottom: 22px; padding: 17px 13px; border-radius: 23px; }
+      .quote-flow-head { gap: 10px; margin-bottom: 14px; }
+      .quote-flow-step { flex-basis: 38px; width: 38px; height: 38px; border-radius: 13px; }
+      .quote-flow-progress { gap: 5px; margin-bottom: 14px; font-size: 9px; }
+      .quote-flow-progress span { gap: 4px; }
+      .quote-flow-progress i { flex: 1; width: auto; }
+      .quote-package-tabs { margin-right: -4px; }
+      .quote-package-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 84%); grid-template-columns: none; gap: 10px; margin-right: -13px; padding-right: 13px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .quote-package-cards::-webkit-scrollbar { display: none; }
+      .quote-package-option { min-height: 205px; padding: 15px; scroll-snap-align: start; }
+      .quote-package-name { font-size: 19px; }
+      .quote-package-price { font-size: 22px; }
+      .quote-package-benefit { font-size: 12px; }
+      .quote-flow-footer { flex-direction: column; align-items: stretch; gap: 10px; }
+      .quote-flow-footer p { text-align: center; }
+      .quote-flow-next { width: 100%; min-height: 44px; }
+      .quote-customizer-heading { margin-top: 8px; }
       .hero-section { padding-bottom: 14px !important; }
       .hero-grid { padding-inline: 10px; }
       .hero-visual-stage { height: clamp(260px, 66vw, 330px) !important; border-radius: 22px; }
@@ -3457,6 +3556,35 @@
           <p class="section-sub">Entre más pides, menos pagas por cada pieza.</p>
         </div>
 
+        <section class="quote-package-flow" id="quote-packages" aria-labelledby="quote-flow-title" data-reveal>
+          <div class="quote-flow-head">
+            <span class="quote-flow-step" aria-hidden="true">01</span>
+            <div>
+              <p class="quote-flow-kicker">Empieza por lo que necesitas</p>
+              <h3 class="quote-flow-title" id="quote-flow-title">Elige uno o varios paquetes</h3>
+              <p class="quote-flow-sub">Puedes combinarlos y ajustar todo en el siguiente paso.</p>
+            </div>
+          </div>
+          <div class="quote-flow-progress" aria-label="Paso 1 de 3">
+            <span class="is-current"><b>1</b> Elige</span><i aria-hidden="true"></i><span><b>2</b> Personaliza</span><i aria-hidden="true"></i><span><b>3</b> Revisa</span>
+          </div>
+          <div class="quote-package-tabs" id="quote-package-tabs" role="tablist" aria-label="Tipo de servicio"></div>
+          <div class="quote-package-cards" id="quote-package-cards" aria-live="polite"></div>
+          <div class="quote-selected-list" id="quote-selected-list" aria-live="polite"></div>
+          <div class="quote-flow-footer">
+            <p>La selección es flexible: podrás cambiar cantidades y agregar extras.</p>
+            <button class="quote-flow-next" id="quote-flow-next" type="button">Continuar a personalizar <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <div class="quote-customizer-heading" id="quote-customizer">
+          <span class="quote-flow-step" aria-hidden="true">02</span>
+          <div>
+            <p class="quote-flow-kicker">Ajusta a tu medida</p>
+            <h3 class="quote-flow-title">Personaliza tus servicios</h3>
+          </div>
+        </div>
+
         <div class="quote-layout" data-reveal>
           <div class="quote-controls">
             <!-- Control Videos -->
@@ -3515,8 +3643,8 @@
             <!-- Control Bot WhatsApp -->
             <button type="button" class="glass bot-toggle-card" id="q-bot-toggle" role="switch" aria-checked="false">
               <div>
-                <div class="quote-label" style="margin-bottom:3px;">Bot de ventas en WhatsApp</div>
-                <div style="font-size:14.5px; color:var(--muted);">Responde al instante y envía tu catálogo 24/7 (<strong class="text-gold">+$450.000</strong>)</div>
+                <div class="quote-label" id="q-bot-name" style="margin-bottom:3px;">Bot de ventas en WhatsApp</div>
+                <div style="font-size:14.5px; color:var(--muted);">Responde al instante y envía tu catálogo 24/7 (<strong class="text-gold" id="q-bot-price">+$450.000</strong>)</div>
               </div>
               <span class="toggle-switch" aria-hidden="true"><span class="toggle-switch-knob"></span></span>
             </button>
@@ -4897,6 +5025,12 @@
         redesNombre: "Ninguno",
         redesPrecio: 0,
         bot: false,
+        botPrice: CONFIG.cotizador.botPrecio,
+        botCustom: false,
+        botPlanName: "Bot de ventas en WhatsApp",
+        videoPackagePrice: null,
+        photoPackagePrice: null,
+        packages: {},
         displayedTotal: 0
       };
 
@@ -4914,6 +5048,8 @@
 
       const elRedesGroup = document.getElementById("q-redes-group");
       const elBotToggle = document.getElementById("q-bot-toggle");
+      const elBotName = document.getElementById("q-bot-name");
+      const elBotPrice = document.getElementById("q-bot-price");
       const elBreakdown = document.getElementById("q-breakdown");
       const elTotalDisplay = document.getElementById("q-total-display");
       const elMobileTotal = document.getElementById("q-mobile-total");
@@ -4963,10 +5099,10 @@
       function updateCotizador() {
         const vUnit = CONFIG.cotizador.tarifaVideo(quoteState.videos);
         const fUnit = CONFIG.cotizador.tarifaFoto(quoteState.fotos);
-        const vSub = quoteState.videos * vUnit;
-        const fSub = quoteState.fotos * fUnit;
+        const vSub = quoteState.videos === 0 ? 0 : (quoteState.videoPackagePrice !== null ? quoteState.videoPackagePrice : quoteState.videos * vUnit);
+        const fSub = quoteState.fotos === 0 ? 0 : (quoteState.photoPackagePrice !== null ? quoteState.photoPackagePrice : quoteState.fotos * fUnit);
         const rSub = quoteState.redesPrecio;
-        const bSub = quoteState.bot ? CONFIG.cotizador.botPrecio : 0;
+        const bSub = quoteState.bot && !quoteState.botCustom ? quoteState.botPrice : 0;
         const total = vSub + fSub + rSub + bSub;
 
         if (elVRange) {
@@ -4976,6 +5112,7 @@
         if (elVQty) elVQty.textContent = quoteState.videos;
         if (elVTier) {
           if (quoteState.videos === 0) elVTier.textContent = "Sin videos";
+          else if (quoteState.videoPackagePrice !== null) elVTier.textContent = "Precio del paquete";
           else if (quoteState.videos <= 10) elVTier.textContent = "$180.000 c/u";
           else if (quoteState.videos <= 20) elVTier.textContent = "$125.000 c/u (ahorras)";
           else elVTier.textContent = "$107.000 c/u (mejor tarifa)";
@@ -4988,6 +5125,7 @@
         if (elFQty) elFQty.textContent = quoteState.fotos;
         if (elFTier) {
           if (quoteState.fotos === 0) elFTier.textContent = "Sin fotos";
+          else if (quoteState.photoPackagePrice !== null) elFTier.textContent = "Precio del paquete";
           else if (quoteState.fotos <= 10) elFTier.textContent = "$25.000 c/u";
           else if (quoteState.fotos <= 20) elFTier.textContent = "$21.000 c/u (ahorras)";
           else elFTier.textContent = "$19.500 c/u (mejor tarifa)";
@@ -4996,13 +5134,17 @@
         const items = [];
         if (quoteState.videos > 0) {
           items.push({
-            label: quoteState.videos + " videos (" + formatCOP(vUnit) + " c/u)",
+            label: quoteState.videoPackagePrice !== null
+              ? "Plan " + quoteState.packages.videos.plan.nombre + " · " + quoteState.videos + " videos"
+              : quoteState.videos + " videos (" + formatCOP(vUnit) + " c/u)",
             value: formatCOP(vSub)
           });
         }
         if (quoteState.fotos > 0) {
           items.push({
-            label: quoteState.fotos + " fotos de producto (" + formatCOP(fUnit) + " c/u)",
+            label: quoteState.photoPackagePrice !== null
+              ? "Plan " + quoteState.packages.fotos.plan.nombre + " · " + quoteState.fotos + " fotos"
+              : quoteState.fotos + " fotos de producto (" + formatCOP(fUnit) + " c/u)",
             value: formatCOP(fSub)
           });
         }
@@ -5014,9 +5156,11 @@
         }
         if (bSub > 0) {
           items.push({
-            label: "Bot de ventas en WhatsApp",
+            label: quoteState.botPlanName,
             value: formatCOP(bSub)
           });
+        } else if (quoteState.bot && quoteState.botCustom) {
+          items.push({ label: quoteState.botPlanName, value: "A cotizar" });
         }
 
         if (elBreakdown) {
@@ -5040,21 +5184,196 @@
           waText =
             "Hola Lilu Studio, armé este paquete en la página:\n" +
             lines +
-            "\nTotal estimado: " + formatCOP(total) + " COP.\n¿Cómo empezamos?";
+            "\nTotal estimado: " + formatCOP(total) + " COP." + (quoteState.bot && quoteState.botCustom ? " El bot Full requiere cotización personalizada." : "") + "\n¿Cómo empezamos?";
         }
 
         const waHref = buildWaUrl(waText);
         if (elQuoteWa) elQuoteWa.href = waHref;
         if (elMobileQuoteWa) elMobileQuoteWa.href = waHref;
+        if (elBotName) elBotName.textContent = quoteState.botPlanName;
+        if (elBotPrice) elBotPrice.textContent = quoteState.botCustom ? "Precio por definir" : "+" + formatCOP(quoteState.botPrice);
       }
 
-      if (elVRange) elVRange.addEventListener("input", function () { quoteState.videos = Number(elVRange.value); updateCotizador(); });
-      if (elVMinus) elVMinus.addEventListener("click", function () { quoteState.videos = Math.max(0, quoteState.videos - 1); updateCotizador(); });
-      if (elVPlus) elVPlus.addEventListener("click", function () { quoteState.videos = Math.min(CONFIG.cotizador.videosMax, quoteState.videos + 1); updateCotizador(); });
+      const quotePackageTabs = document.getElementById("quote-package-tabs");
+      const quotePackageCards = document.getElementById("quote-package-cards");
+      const quoteSelectedList = document.getElementById("quote-selected-list");
+      const quoteFlowNext = document.getElementById("quote-flow-next");
+      const quoteCustomizer = document.getElementById("quote-customizer");
+      let activeQuoteService = CONFIG.servicios[0].id;
 
-      if (elFRange) elFRange.addEventListener("input", function () { quoteState.fotos = Number(elFRange.value); updateCotizador(); });
-      if (elFMinus) elFMinus.addEventListener("click", function () { quoteState.fotos = Math.max(0, quoteState.fotos - 1); updateCotizador(); });
-      if (elFPlus) elFPlus.addEventListener("click", function () { quoteState.fotos = Math.min(CONFIG.cotizador.fotosMax, quoteState.fotos + 1); updateCotizador(); });
+      function packageAmount(price) {
+        const match = String(price || "").match(/\$\s*([\d.]+)/);
+        return match ? Number(match[1].replace(/\./g, "")) : 0;
+      }
+
+      function packageQuantity(plan) {
+        const match = String(plan.volumen || "").match(/\d+/);
+        return match ? Number(match[0]) : 0;
+      }
+
+      function renderQuoteServiceTabs() {
+        if (!quotePackageTabs) return;
+        quotePackageTabs.innerHTML = "";
+        CONFIG.servicios.forEach(function (service) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "quote-package-tab";
+          button.setAttribute("role", "tab");
+          button.setAttribute("aria-selected", service.id === activeQuoteService ? "true" : "false");
+          button.setAttribute("aria-controls", "quote-package-cards");
+          button.textContent = service.tab;
+          button.addEventListener("click", function () {
+            activeQuoteService = service.id;
+            renderQuoteServiceTabs();
+            renderQuotePackageCards();
+            const activeButton = quotePackageTabs.querySelector('[aria-selected="true"]');
+            if (activeButton) activeButton.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          });
+          quotePackageTabs.appendChild(button);
+        });
+      }
+
+      function renderQuotePackageCards() {
+        if (!quotePackageCards) return;
+        const service = CONFIG.servicios.find(function (item) { return item.id === activeQuoteService; }) || CONFIG.servicios[0];
+        quotePackageCards.innerHTML = service.planes.map(function (plan, index) {
+          const selected = quoteState.packages[service.id] && quoteState.packages[service.id].index === index;
+          const featuredLabel = plan.destacado ? (plan.etiqueta || "Recomendado") : "Paquete disponible";
+          const keyBenefit = service.id === "redes" && plan.nombre === "Pro"
+            ? plan.beneficios.find(function (benefit) { return /Meta Ads/i.test(benefit); })
+            : plan.beneficios[0];
+          const extraCount = Math.max(0, plan.beneficios.length - 1);
+          const note = keyBenefit + (extraCount ? " · +" + extraCount + " beneficios" : "");
+          return '<article class="quote-package-option' + (selected ? ' is-selected' : '') + '">' +
+            '<div class="quote-package-tag">' + escapeHtml(featuredLabel) + '</div>' +
+            '<h4 class="quote-package-name">' + escapeHtml(plan.nombre) + '</h4>' +
+            '<p class="quote-package-volume">' + escapeHtml(plan.volumen) + '</p>' +
+            '<div class="quote-package-price">' + escapeHtml(plan.precio) + '</div>' +
+            '<div class="quote-package-unit">' + escapeHtml(plan.subprecio) + '</div>' +
+            '<p class="quote-package-benefit">' + escapeHtml(note) + '</p>' +
+            '<button class="quote-package-pick" type="button" data-quote-package-service="' + escapeHtml(service.id) + '" data-quote-package-index="' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' + (selected ? '✓ Agregado · Quitar' : '+ Agregar paquete') + '</button>' +
+            '</article>';
+        }).join("");
+      }
+
+      function updateSelectedQuotePackages() {
+        if (!quoteSelectedList) return;
+        const selectedServices = Object.keys(quoteState.packages);
+        if (!selectedServices.length) {
+          quoteSelectedList.innerHTML = '<span class="quote-selected-empty">Aún no has agregado un paquete. Puedes empezar desde cero abajo.</span>';
+        } else {
+          const chips = selectedServices.map(function (serviceId) {
+            const service = CONFIG.servicios.find(function (item) { return item.id === serviceId; });
+            const selected = quoteState.packages[serviceId];
+            return '<span class="quote-selected-chip">' + escapeHtml(service.tab + " · " + selected.plan.nombre) + '<button type="button" data-remove-quote-package="' + escapeHtml(serviceId) + '" aria-label="Quitar ' + escapeHtml(selected.plan.nombre + " de " + service.tab) + '">×</button></span>';
+          }).join("");
+          quoteSelectedList.innerHTML = '<span class="quote-selected-label">Tu selección:</span>' + chips;
+        }
+        if (quoteFlowNext) {
+          const count = selectedServices.length;
+          quoteFlowNext.innerHTML = count ? 'Personalizar ' + count + (count === 1 ? ' paquete' : ' paquetes') + ' <span aria-hidden="true">→</span>' : 'Continuar sin paquete <span aria-hidden="true">→</span>';
+        }
+      }
+
+      function resetQuoteService(serviceId) {
+        if (serviceId === "videos") { quoteState.videos = 0; quoteState.videoPackagePrice = null; }
+        if (serviceId === "fotos") { quoteState.fotos = 0; quoteState.photoPackagePrice = null; }
+        if (serviceId === "redes") {
+          quoteState.redesNombre = "Ninguno";
+          quoteState.redesPrecio = 0;
+          if (elRedesGroup) elRedesGroup.querySelectorAll("[data-redes-plan]").forEach(function (button) {
+            const active = button.getAttribute("data-redes-plan") === "Ninguno";
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-checked", active ? "true" : "false");
+          });
+        }
+        if (serviceId === "bots") {
+          quoteState.bot = false;
+          quoteState.botPrice = CONFIG.cotizador.botPrecio;
+          quoteState.botCustom = false;
+          quoteState.botPlanName = "Bot de ventas en WhatsApp";
+          if (elBotToggle) { elBotToggle.classList.remove("is-active"); elBotToggle.setAttribute("aria-checked", "false"); }
+        }
+      }
+
+      function toggleQuotePackage(serviceId, index) {
+        const service = CONFIG.servicios.find(function (item) { return item.id === serviceId; });
+        const plan = service && service.planes[index];
+        if (!service || !plan) return;
+        const selected = quoteState.packages[serviceId];
+        if (selected && selected.index === index) {
+          delete quoteState.packages[serviceId];
+          resetQuoteService(serviceId);
+        } else {
+          if (!Object.keys(quoteState.packages).length) {
+            quoteState.videos = 0;
+            quoteState.fotos = 0;
+            quoteState.videoPackagePrice = null;
+            quoteState.photoPackagePrice = null;
+            resetQuoteService("redes");
+            resetQuoteService("bots");
+          } else if (selected) {
+            resetQuoteService(serviceId);
+          }
+          quoteState.packages[serviceId] = { index: index, plan: plan };
+          if (serviceId === "videos") {
+            quoteState.videos = Math.min(CONFIG.cotizador.videosMax, packageQuantity(plan));
+            quoteState.videoPackagePrice = packageAmount(plan.precio);
+          } else if (serviceId === "fotos") {
+            quoteState.fotos = Math.min(CONFIG.cotizador.fotosMax, packageQuantity(plan));
+            quoteState.photoPackagePrice = packageAmount(plan.precio);
+          } else if (serviceId === "redes") {
+            quoteState.redesNombre = plan.nombre;
+            quoteState.redesPrecio = packageAmount(plan.precio);
+            if (elRedesGroup) elRedesGroup.querySelectorAll("[data-redes-plan]").forEach(function (button) {
+              const active = button.getAttribute("data-redes-plan") === plan.nombre;
+              button.classList.toggle("is-active", active);
+              button.setAttribute("aria-checked", active ? "true" : "false");
+            });
+          } else if (serviceId === "bots") {
+            quoteState.bot = true;
+            quoteState.botCustom = /personalizada|cotización/i.test(plan.precio);
+            quoteState.botPrice = quoteState.botCustom ? 0 : packageAmount(plan.precio);
+            quoteState.botPlanName = "Bot " + plan.nombre;
+            if (elBotToggle) { elBotToggle.classList.add("is-active"); elBotToggle.setAttribute("aria-checked", "true"); }
+          }
+        }
+        updateCotizador();
+        renderQuotePackageCards();
+        updateSelectedQuotePackages();
+      }
+
+      if (quotePackageTabs && quotePackageCards) {
+        renderQuoteServiceTabs();
+        renderQuotePackageCards();
+        updateSelectedQuotePackages();
+        quotePackageCards.addEventListener("click", function (event) {
+          const button = event.target.closest("[data-quote-package-service]");
+          if (button) toggleQuotePackage(button.getAttribute("data-quote-package-service"), Number(button.getAttribute("data-quote-package-index")));
+        });
+        quoteSelectedList.addEventListener("click", function (event) {
+          const button = event.target.closest("[data-remove-quote-package]");
+          if (!button) return;
+          const serviceId = button.getAttribute("data-remove-quote-package");
+          delete quoteState.packages[serviceId];
+          resetQuoteService(serviceId);
+          updateCotizador();
+          renderQuotePackageCards();
+          updateSelectedQuotePackages();
+        });
+      }
+
+      if (quoteFlowNext && quoteCustomizer) quoteFlowNext.addEventListener("click", function () {
+        quoteCustomizer.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      if (elVRange) elVRange.addEventListener("input", function () { quoteState.videos = Number(elVRange.value); quoteState.videoPackagePrice = null; updateCotizador(); });
+      if (elVMinus) elVMinus.addEventListener("click", function () { quoteState.videos = Math.max(0, quoteState.videos - 1); quoteState.videoPackagePrice = null; updateCotizador(); });
+      if (elVPlus) elVPlus.addEventListener("click", function () { quoteState.videos = Math.min(CONFIG.cotizador.videosMax, quoteState.videos + 1); quoteState.videoPackagePrice = null; updateCotizador(); });
+
+      if (elFRange) elFRange.addEventListener("input", function () { quoteState.fotos = Number(elFRange.value); quoteState.photoPackagePrice = null; updateCotizador(); });
+      if (elFMinus) elFMinus.addEventListener("click", function () { quoteState.fotos = Math.max(0, quoteState.fotos - 1); quoteState.photoPackagePrice = null; updateCotizador(); });
+      if (elFPlus) elFPlus.addEventListener("click", function () { quoteState.fotos = Math.min(CONFIG.cotizador.fotosMax, quoteState.fotos + 1); quoteState.photoPackagePrice = null; updateCotizador(); });
 
       if (elRedesGroup) {
         elRedesGroup.querySelectorAll("[data-redes-plan]").forEach(function (btn) {
@@ -5066,7 +5385,13 @@
             });
             quoteState.redesNombre = btn.getAttribute("data-redes-plan");
             quoteState.redesPrecio = Number(btn.getAttribute("data-redes-price")) || 0;
+            const redesService = CONFIG.servicios.find(function (service) { return service.id === "redes"; });
+            const redesPlanIndex = redesService.planes.findIndex(function (plan) { return plan.nombre === quoteState.redesNombre; });
+            if (redesPlanIndex >= 0) quoteState.packages.redes = { index: redesPlanIndex, plan: redesService.planes[redesPlanIndex] };
+            else delete quoteState.packages.redes;
             updateCotizador();
+            renderQuotePackageCards();
+            updateSelectedQuotePackages();
           });
         });
       }
@@ -5074,9 +5399,21 @@
       if (elBotToggle) {
         elBotToggle.addEventListener("click", function () {
           quoteState.bot = !quoteState.bot;
+          if (!quoteState.bot) {
+            delete quoteState.packages.bots;
+            quoteState.botPrice = CONFIG.cotizador.botPrecio;
+            quoteState.botCustom = false;
+            quoteState.botPlanName = "Bot de ventas en WhatsApp";
+          } else if (!quoteState.packages.bots) {
+            quoteState.botPrice = CONFIG.cotizador.botPrecio;
+            quoteState.botCustom = false;
+            quoteState.botPlanName = "Bot de ventas en WhatsApp";
+          }
           elBotToggle.classList.toggle("is-active", quoteState.bot);
           elBotToggle.setAttribute("aria-checked", quoteState.bot ? "true" : "false");
           updateCotizador();
+          renderQuotePackageCards();
+          updateSelectedQuotePackages();
         });
       }
 
